@@ -88,7 +88,7 @@ $textColor:#000;
   border-radius: $radius;
 }
 
-@mixin animaxn{
+@mixin animation{
   -webkit-transition: all 0.3s ease-in;
   -moz-transition: all 0.3s ease-in;
   -o-transition: all 0.3s ease-in;

@@ -54,6 +54,11 @@ get_header();
     </div>
 </div>
 
+<section class="section">
+    <div class="wrap">
+        Lorem
+    </div>
+</section>
 
 <?php
 get_footer();

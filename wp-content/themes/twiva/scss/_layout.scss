@@ -230,7 +230,7 @@
     @extend .inline_block;
     margin:0 20px;
     a{
-      @include animaxn;
+      @include animation;
       position: relative;
       color:$white;
       font-size:0.875em;
@@ -302,4 +302,127 @@
   &_excerpt{
     margin-bottom:30px;
   }
+}
+
+.footer{
+  background:#38081D;
+  color:$white;
+  padding-bottom:4rem;
+  h4{
+    font-family:$fontMedium;
+    font-weight: normal;
+    font-size:1em;
+    margin-bottom:20px;
+  }
+  &_upper{
+    padding:4rem 0;
+    &_grid{
+      display: grid;
+      grid-template-columns:repeat(6, 1fr);
+      grid-gap:2rem;
+      &_col{
+        p{
+          font-family:$fontLight;
+          font-size:0.875em;
+          color:rgba(255,255,255,0.8);
+        }
+      }
+    }
+  }
+  &_bottom{
+    &_grid{
+      grid-gap:3rem;
+      display: flex;
+      flex-direction: row-reverse;
+      &_left{
+      }
+      &_right{
+        margin-right: auto;
+        flex: 1;
+      }
+    }
+  }
+}
+
+.footer_nav{
+  list-style-type: none;
+  li{
+    margin-bottom:6px;
+    a{
+      color:rgba(255,255,255,0.8);
+      font-family:$fontLight;
+      font-size:0.875em;
+      &:hover{
+        color:$pink;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.app_download{
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  margin-bottom:30px;
+  li{
+    margin-right:20px;
+    &:last-of-type{
+      margin-right:0;
+    }
+    a{
+      display: block;
+      img{
+        height:40px;
+        color:$white;
+        font-size:11px;
+        width:100%;
+      }
+      &:hover{
+        opacity:0.8;
+      }
+    }
+  }
+}
+
+.social_icons{
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  &_svg{
+    width:24px;
+    height:24px;
+    fill:$white;
+    @include animation;
+  }
+  li{
+    margin-right:20px;
+    &:last-of-type{
+      margin-right:0;
+    }
+    a{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      &:hover{
+        svg{
+          fill:$pink;
+        }
+      }
+    }
+  }
+}
+
+.footer_logo{
+  img{
+    max-width:500px;
+    width:100%;
+    margin-bottom:20px;
+  }
+}
+
+.copyright{
+  color:rgba(255,255,255,0.8);
+  font-family:$fontLight;
+  font-size:0.875em;
 }
