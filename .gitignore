@@ -1,0 +1,14 @@
+.idea/
+.idea/*
+.DS_Store/*
+.DS_Store
+.vscode/*
+.vscode
+wp-config.php
+.idea/workspace
+.htaccess
+wp-content/themes/twenty*/
+node_modules/
+
+# ignore log files and databases
+*.log

@@ -1,0 +1,504 @@
+<?php
+# add theme support for menus
+add_theme_support('menus');
+// register nav menu
+//register_nav_menu('header-menu', 'Header Menu');
+
+function mytheme_register_menus() {
+    register_nav_menus( array(
+        'primary'    => __( 'Primary Menu', 'mytheme' ),
+        'footer'     => __( 'Footer Menu', 'mytheme' ),
+        'other_menu' => __( 'Other Menu', 'mytheme' ),
+    ) );
+}
+add_action( 'after_setup_theme', 'mytheme_register_menus' );
+
+/* Disable WordPress Admin Bar for all users */
+add_filter( 'show_admin_bar', '__return_false' );
+
+// Adding excerpt for page
+add_post_type_support( 'page', 'excerpt' );
+
+//allow featured images
+add_theme_support( 'post-thumbnails' );
+
+function cptui_register_my_cpts() {
+
+    /**
+     * Post Type: Hero Banner.
+     */
+
+    $labels = [
+        "name" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => true,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "home_banner", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-admin-multisite",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "home_banner", $args );
+
+    /**
+     * Post Type: Our Services
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Services", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Our Services", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Services", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "services", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-image-filter",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+    register_post_type( "services", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts' );
+
+
+
+
+
+
+
+
+
+function add_file_types_to_uploads($file_types){
+    $new_filetypes = array();
+    $new_filetypes['svg'] = 'image/svg+xml';
+    $file_types = array_merge($file_types, $new_filetypes );
+    return $file_types;
+}
+add_filter('upload_mimes', 'add_file_types_to_uploads');
+
+function cptui_register_my_cpts_mission() {
+
+    /**
+     * Post Type: Mission & Vision.
+     */
+
+    $labels = [
+        "name" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "Use this to add Mission and Vision",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "mission", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-networking",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "mission", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_mission' );
+
+
+
+function cptui_register_my_cpts_partners() {
+
+    /**
+     * Post Type: Our Partners
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "Use this to add Our Partners",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "partners", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-groups",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "our_partners", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_partners' );
+
+function cptui_register_my_cpts_team() {
+
+    /**
+     * Post Type: Our Team
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Team", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Our Team", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Team", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "Use this to add Our Team",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "team", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-admin-users",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "our_team", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_team' );
+
+
+function cptui_register_my_cpts_values() {
+
+    /**
+     * Post Type: Our Values
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Values", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Our Values", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Values", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "our_values", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-admin-multisite",
+        "supports" => [ "title", "editor", "thumbnail" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "our_values", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_values' );
+
+
+
+function cptui_register_my_cpts_cta() {
+
+    /**
+     * Post Type: Callout Banner
+     */
+
+    $labels = [
+        "name" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "callout_banner", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-editor-paste-word",
+        "supports" => [ "title", "editor", "thumbnail" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "callout_banner", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_cta' );
+
+
+function cptui_register_my_cpts_impact() {
+
+    /**
+     * Post Type: Callout Banner
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Impact", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Our Impact", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Impact Numbers", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "impact", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-chart-bar",
+        "supports" => [ "title", "editor", "thumbnail", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "impact", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_impact' );
+
+
+function cptui_register_my_cpts_testimonials() {
+
+    /**
+     * Post Type: Testimonials
+     */
+
+    $labels = [
+        "name" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "testimonials", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-awards",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "testimonials", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_testimonials' );
+
+
+function cptui_register_my_cpts_site_config() {
+
+    /**
+     * Post Type: Testimonials
+     */
+
+    $labels = [
+        "name" => esc_html__( "Site Config", "PsychosocialIntervention" ),
+        "singular_name" => esc_html__( "Site Config", "PsychosocialIntervention" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Site Config", "PsychosocialIntervention" ),
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "site_config", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-admin-comments",
+        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "site_config", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_site_config' );
+
+//Contact Us Lead Form
+function contact_form(){
+    $name = $_POST['name'] ?$_POST['name'] :"";
+    $email = $_POST['email'] ?$_POST['email'] :"";
+    $phone = $_POST['phone_number'] ?$_POST['phone_number'] :"";
+    $message = $_POST['message'] ?$_POST['message'] :"";
+
+    //create the post
+    $my_post = array(
+        'post_title' => $name,
+        'post_status' => 'publish',
+        'post_type' => 'leads',
+    );
+    $post_id = wp_insert_post($my_post);
+    if($post_id) {
+
+        //update with lead values
+        add_post_meta($post_id, 'email', $email);
+        add_post_meta($post_id, 'phone_number', $phone);
+        add_post_meta($post_id, 'message', $message);
+
+        //redirect
+        wp_redirect(site_url('contact-us?success=1'));
+    }else{
+        wp_redirect(site_url('contact-us?error=1'));
+    }
+}
+add_action( 'admin_post_nopriv_contact_form', 'contact_form');
+add_action( 'admin_post_contact_form', 'contact_form');
+
+
+
