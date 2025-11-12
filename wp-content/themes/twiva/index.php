@@ -12,7 +12,7 @@
  *
  * @package WordPress
  * @subpackage Twiva
- * @since Psychosocial Intervention Kenya 1.0
+ * @since Twiva 1.0
  */
 
 get_header();
@@ -44,6 +44,15 @@ get_header();
             <?php endwhile; ?>
         <?php endif; ?>
 </div>
+
+
+<main id="main-content">
+    <?php
+    while ( have_posts() ) : the_post();
+        the_content();
+    endwhile;
+    ?>
+</main>
 
 <section class="section">
     <div class="wrap">

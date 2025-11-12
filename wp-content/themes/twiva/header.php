@@ -23,7 +23,7 @@
         <link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/css/main.css">
         <?php wp_head(); ?>
 	</head>
-<body>
+    <body <?php body_class(); ?>>
 
     <div class="site_frame">
         <div class="site_navigation">

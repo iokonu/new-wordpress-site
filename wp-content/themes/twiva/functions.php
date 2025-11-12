@@ -16,10 +16,20 @@ add_action( 'init', 'mytheme_register_menus' );
 //add_action( 'after_setup_theme', 'mytheme_register_menus' );
 
 /* Disable WordPress Admin Bar for all users */
-if ( ! current_user_can( 'manage_options' ) ) {
-    add_filter( 'show_admin_bar', '__return_false' );
-}
+add_filter( 'show_admin_bar', '__return_false' );
 
+//add_action( 'wp_enqueue_scripts', function() {
+//    wp_deregister_style( 'js_composer_front' );
+//}, 100 );
+
+function add_page_slug_body_class( $classes ) {
+    if ( is_page() ) {
+        global $post;
+        $classes[] = 'page-' . $post->post_name;
+    }
+    return $classes;
+}
+add_filter( 'body_class', 'add_page_slug_body_class' );
 
 // Adding excerpt for page
 add_post_type_support( 'page', 'excerpt' );
