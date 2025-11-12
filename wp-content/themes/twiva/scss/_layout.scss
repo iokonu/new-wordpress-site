@@ -462,6 +462,9 @@
   li{
     @extend .inline_block;
     margin-right:12px;
+    &:last-of-type{
+      margin-right:0;
+    }
     button{
       width:12px;
       height:12px;
@@ -523,7 +526,7 @@
        left:0;
        bottom:0;
        width:100%;
-       height:298px;
+       height:288px;
        background:url("../images/hero_banner_tetris.svg") no-repeat center bottom;
        background-size: cover;
      }
@@ -543,7 +546,8 @@
        margin-top: auto;
        p{
          font-family:$fontSemiBold;
-         font-size:22px;
+         font-size:1.375em;
+         line-height: 1.2;
          margin-bottom:30px;
        }
      }
@@ -611,6 +615,22 @@
   background:#38081D;
   color:$white;
   padding-bottom:4rem;
+  position: relative;
+  &:after{
+    content:"";
+    position: absolute;
+    right:0;
+    top:50%;
+    width:438px;
+    height: 334px;
+    margin-top:-167px;
+    background:url("../images/footer-bg.svg") no-repeat center center;
+    background-size: cover;
+  }
+  .wrap{
+    position: relative;
+    z-index: 1;
+  }
   h4{
     font-family:$fontMedium;
     font-weight: normal;
