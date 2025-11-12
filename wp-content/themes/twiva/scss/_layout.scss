@@ -30,7 +30,7 @@
 }
 
 .header{
-  background:#290024;
+  background:rgba(41,0,36,0.8);
   width:100%;
   height:80px;
   z-index: 99;
@@ -58,10 +58,6 @@
   }
 }
 
-
-.main_app_content{
-  padding-top:80px;
-}
 
 .site_frame {
   display: flex;
@@ -146,21 +142,6 @@
     fill:$white;
     @include animation;
   }
-}
-
-.menu_overlay {
-  position: fixed;
-  height: 100%;
-  width: 100%;
-  z-index: 5;
-  background: rgba(0,0,0,0.6);
-  display: block;
-  content: '';
-  left: 0;
-  top: 0;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity .2s;
 }
 
 .nav_open{
@@ -460,7 +441,7 @@
     z-index: 0;
   }
   &:hover{
-    color:$white;
+    color:#290024;
     text-decoration: none;
     &:before {
       transform: translateX(0);
@@ -468,8 +449,147 @@
   }
 }
 
+.slick-dots{
+  list-style-type: none;
+  bottom: -30px;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  li{
+    @extend .inline_block;
+    margin-right:12px;
+    button{
+      width:12px;
+      height:12px;
+      background:transparent;
+      border:1px solid #F88DDF;
+      cursor: pointer;
+      font-size:0;
+      text-indent:-99999px;
+      &:hover{
+        background:#F88DDF;
+      }
+    }
+    &.slick-active{
+      button{
+        background:#F88DDF;
+      }
+    }
+  }
+}
 
+.hero_banner{
+  position: relative;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease;
+  -webkit-transition: opacity 1s ease;
+  &.slick-initialized {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 1s ease;
+    -webkit-transition: opacity 1s ease;
+  }
+  .slick-dots{
+    bottom:86px;
+    background:#483A55;
+    left: 0;
+    height:44px;
+    right: 0;
+    width:180px;
+    margin-left: auto;
+    margin-right: auto;
+    li{
+      display: flex;
+      button{
 
+      }
+    }
+  }
+
+   &_item{
+     @extend .full_bg;
+     padding:150px 0 200px;
+     display: flex;
+     height:100vh !important;
+     color:$white;
+     &:after{
+       content:'';
+       position: absolute;
+       left:0;
+       bottom:0;
+       width:100%;
+       height:298px;
+       background:url("../images/hero_banner_tetris.svg") no-repeat center bottom;
+       background-size: cover;
+     }
+     &_title{
+       text-align: center;
+       font-family:$fontHeavy;
+       font-weight: normal;
+       font-size:3.375em;
+       line-height: 1.1;
+       max-width: 560px;
+       margin:0 auto;
+     }
+     &_excerpt{
+       text-align: center;
+       max-width: 580px;
+       margin: 0 auto;
+       margin-top: auto;
+       p{
+         font-family:$fontSemiBold;
+         font-size:22px;
+         margin-bottom:30px;
+       }
+     }
+     .wrap{
+       flex-direction: column;
+       display: flex;
+       height: 100%;
+       position: relative;
+       z-index:2;
+     }
+   }
+}
+
+.primary_cta{
+  background:$pink;
+  color:#290024;
+  border: none;
+  @extend .inline_block;
+  padding:14px 50px;
+  font-family:$fontBold;
+  font-size:1.2em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease;
+  span{
+    position: relative;
+    z-index: 1;
+  }
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #ff6600, #ff9900, #ffcc00, #ffee00);
+    transform: translateX(-101%);
+    transition: transform 0.5s ease;
+    z-index: 0;
+  }
+  &:hover{
+    color:#290024;
+    text-decoration: none;
+    &:before {
+      transform: translateX(0);
+    }
+  }
+}
 
 
 

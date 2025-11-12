@@ -66,11 +66,10 @@
                                 <span></span>
                             </div>
                         </div>
-                        <a href="https://twiva.com/login" class="login_btn"><span>Log In</span></a>
+                        <a href="https://twiva.com/login" class="login_btn" aria-label="Log In"><span>Log In</span></a>
                     </div>
                 </div>
             </header>
-            <div class="menu_overlay"></div>
             <div class="main_app_content">
 
 

@@ -83,6 +83,9 @@
 	.footer_upper_grid {
 		grid-template-columns: repeat(3, 1fr);
 	}
+	.header{
+		background:#290024;
+	}
 }//max width 960
 
 @media only screen and (max-width: 768px){

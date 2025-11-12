@@ -18,40 +18,31 @@
 get_header();
 ?>
 
-<div class="hero">
-    <div class="wrap">
-        <div class="hero_grid">
-        <?php
+<div class="hero_banner">
+    <?php
         $queried_object = get_queried_object();
         /** @var $queried_object WP_Post */
         $banner_args = array( 'post_type' => 'home_banner' );
         $hero_banner = new WP_Query( $banner_args );
         if ( $hero_banner->have_posts() ):?>
         <?php while ( $hero_banner->have_posts() ) : $hero_banner->the_post(); ?>
-            <div class="hero_grid_image">
-                <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title() ?>">
-            </div>
-            <div class="hero_grid_content">
-                <h1 class="hero_grid_content_title"><?php the_title() ?></h1>
-                <?php the_content(); ?>
-                <div class="hero_grid_content_btn">
-                    <?php if( get_field('banner_primary_link') ): ?>
-                        <a href="<?php the_field('banner_primary_link'); ?>" title="<?php the_title() ?>" aria-label="<?php the_title() ?>" class="hero_grid_content_btn_primary">
-                            <?php the_field('banner_primary_link_text'); ?>
-                        </a>
-                    <?php endif; ?>
-
-                    <?php if( get_field('banner_secondary_link') ): ?>
-                        <a href="<?php the_field('banner_secondary_link'); ?>" title="<?php the_title() ?>" aria-label="<?php the_title() ?>" class="hero_grid_content_btn_tertiary">
-                            <?php the_field('banner_secondary_link_text'); ?>
+        <div class="hero_banner_item" style="background-image:url('<?php echo get_the_post_thumbnail_url(); ?>')">
+            <div class="wrap">
+                <h1 class="hero_banner_item_title"><?php the_title() ?></h1>
+                <div class="hero_banner_item_excerpt">
+                    <?php the_content(); ?>
+                    <?php if( get_field('banner_link') ): ?>
+                        <a href="<?php the_field('banner_link'); ?>" aria-label="<?php the_field('banner_link_text'); ?>" class="primary_cta">
+                           <span><?php the_field('banner_link_text'); ?></span>
                         </a>
                     <?php endif; ?>
                 </div>
+
+
             </div>
+        </div>
             <?php endwhile; ?>
         <?php endif; ?>
-        </div>
-    </div>
 </div>
 
 <section class="section">
