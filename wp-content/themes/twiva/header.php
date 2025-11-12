@@ -27,16 +27,37 @@
 
     <div class="site_frame">
         <div class="site_navigation">
-            <?php wp_nav_menu(
-                array(
-                    'menu_class' => 'mobile_menu',
-                    'theme_location' =>  'header-menu',
-                ) ) ?>
+            <?php
+            wp_nav_menu( array(
+                'theme_location' => 'primary',
+                'menu_class'     => 'mobile_menu',
+                'container'      => 'nav',
+                'container_class'=> 'mobile_menu_nav',
+            ) );
+            ?>
         </div>
         <div class="site_content">
             <header class="header">
                 <div class="wrap">
                     <div class="header_left">
+                        <a href="<?php echo home_url(); ?>" class="site_logo" title="Twiva - Africa's Platform for Creators" aria-label="Twiva - Africa's Platform for Creators">
+                            <img src="<?php echo get_template_directory_uri(); ?>/images/twiva.svg" alt="Twiva - Africa's Platform for Creators">
+                        </a>
+                    </div>
+                    <div class="header_middle">
+                        <?php
+                        wp_nav_menu( array(
+                            'theme_location' => 'primary',
+                            'menu_class'     => 'main-menu',
+                            'container'      => 'nav',
+                            'container_class'=> 'main-nav',
+                        ) );
+                        ?>
+                    </div>
+                    <div class="header_right">
+                        <a href="https://twiva.com/login" class="mobile_login_btn">
+                            <svg class="mobile_login_btn_svg"><use xlink:href="#user" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                        </a>
                         <div class="menu_toggle" aria-label="Open Menu">
                             <div class="menu_toggle_icon">
                                 <span></span>
@@ -44,21 +65,7 @@
                                 <span></span>
                                 <span></span>
                             </div>
-                            <div class="menu_toggle_label">MENU</div>
                         </div>
-                        <a href="<?php echo home_url(); ?>" class="site_logo" title="Twiva - Africa's Platform for Creators" aria-label="Twiva - Africa's Platform for Creators">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/twiva.svg" alt="Twiva - Africa's Platform for Creators">
-                        </a>
-                    </div>
-                    <div class="header_middle">
-                        <?php wp_nav_menu(
-                            array(
-                                'menu_class' => 'main_menu',
-                                'theme_location' =>  'header-menu',
-                            ) )
-                        ?>
-                    </div>
-                    <div class="header_right">
                         <a href="https://twiva.com/login" class="login_btn"><span>Log In</span></a>
                     </div>
                 </div>

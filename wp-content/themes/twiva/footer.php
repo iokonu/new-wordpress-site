@@ -9,56 +9,68 @@
               <div class="wrap">
                   <div class="footer_upper_grid">
                       <div class="footer_upper_grid_col">
-                          <h4>Who We Serve</h4>
-                          <ul class="footer_nav">
-                              <li><a href="">Creators</a></li>
-                              <li><a href="">Brands & Agencies</a></li>
-                          </ul>
+                          <h4 class="accordion_toggle active">Who We Serve</h4>
+                          <div class="footer_acc_content active">
+                              <ul class="footer_nav">
+                                  <li><a href="">Creators</a></li>
+                                  <li><a href="">Brands & Agencies</a></li>
+                              </ul>
+                          </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4>Our Ecosystem</h4>
-                          <ul class="footer_nav">
-                              <li><a href="">Twiva Influence</a></li>
-                              <li><a href="">Twiva Pay</a></li>
-                              <li><a href="">Twiva Commerce</a></li>
-                              <li><a href="">Twiva Academy</a></li>
-                              <li><a href="">Twiva Livestream</a></li>
-                          </ul>
+                          <h4 class="accordion_toggle">Our Ecosystem</h4>
+                          <div class="footer_acc_content">
+                              <ul class="footer_nav">
+                                  <li><a href="">Twiva Influence</a></li>
+                                  <li><a href="">Twiva Pay</a></li>
+                                  <li><a href="">Twiva Commerce</a></li>
+                                  <li><a href="">Twiva Academy</a></li>
+                                  <li><a href="">Twiva Livestream</a></li>
+                              </ul>
+                          </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4>Newsroom</h4>
-                          <ul class="footer_nav">
-                              <li><a href="">Blogs</a></li>
-                          </ul>
+                          <h4 class="accordion_toggle">Newsroom</h4>
+                          <div class="footer_acc_content">
+                              <ul class="footer_nav">
+                                  <li><a href="">Blogs</a></li>
+                              </ul>
+                          </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4>About Us</h4>
-                          <ul class="footer_nav">
-                              <li><a href="">Our People</a></li>
-                              <li><a href="">Our Values</a></li>
-                              <li><a href="">Our Partners</a></li>
-                          </ul>
+                          <h4 class="accordion_toggle">About Us</h4>
+                          <div class="footer_acc_content">
+                              <ul class="footer_nav">
+                                  <li><a href="">Our People</a></li>
+                                  <li><a href="">Our Values</a></li>
+                                  <li><a href="">Our Partners</a></li>
+                              </ul>
+                          </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4>Support</h4>
-                          <ul class="footer_nav">
-                              <li><a href="">FAQs</a></li>
-                              <li><a href="">Contact Us</a></li>
-                              <li><a href="">Privacy Policy</a></li>
-                              <li><a href="">Terms & Conditions</a></li>
-                          </ul>
+                          <h4 class="accordion_toggle">Support</h4>
+                          <div class="footer_acc_content">
+                              <ul class="footer_nav">
+                                  <li><a href="">FAQs</a></li>
+                                  <li><a href="">Contact Us</a></li>
+                                  <li><a href="">Privacy Policy</a></li>
+                                  <li><a href="">Terms & Conditions</a></li>
+                              </ul>
+                          </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4>Reach Out</h4>
-                          <ul class="footer_nav">
-                              <li><a href="tel:+254715819949">+254715819949</a></li>
-                              <li><a href="mailto:info@twiva.co.ke">info@twiva.co.ke</a></li>
-                          </ul>
-                          <p>
-                              Kose Heights, Argwings Kodhek Road,
-                              Hurlingham, Nairobi, Kenya Office
-                              No. W.3.2B on 3rd Floor
-                          </p>
+                          <h4 class="accordion_toggle">Reach Out</h4>
+                          <div class="footer_acc_content">
+                              <ul class="footer_nav">
+                                  <li><a href="tel:+254715819949">+254715819949</a></li>
+                                  <li><a href="mailto:info@twiva.co.ke">info@twiva.co.ke</a></li>
+                              </ul>
+                              <p>
+                                  Kose Heights, Argwings Kodhek Road,
+                                  Hurlingham, Nairobi, Kenya Office
+                                  No. W.3.2B on 3rd Floor
+                              </p>
+                          </div>
                       </div>
                   </div>
               </div>
@@ -75,37 +87,37 @@
                          <h4>Follow Us</h4>
                          <ul class="social_icons">
                              <li>
-                                 <a href="https://www.tiktok.com/@twiva_influence" title="Follow Twiva on TikTok" aria-label="Follow Twiva on TikTok">
+                                 <a href="https://www.tiktok.com/@twiva_influence" target="_blank" title="Follow Twiva on TikTok" aria-label="Follow Twiva on TikTok">
                                      <svg class="social_icons_svg"><use xlink:href="#tiktok" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://www.facebook.com/Twiva/" title="Follow Twiva on Facebook" aria-label="Follow Twiva on Facebook">
+                                 <a href="https://www.facebook.com/Twiva/" target="_blank" title="Follow Twiva on Facebook" aria-label="Follow Twiva on Facebook">
                                      <svg class="social_icons_svg"><use xlink:href="#facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://x.com/Twiva_influence" title="Follow Twiva on X" aria-label="Follow Twiva on X">
+                                 <a href="https://x.com/Twiva_influence" target="_blank" title="Follow Twiva on X" aria-label="Follow Twiva on X">
                                      <svg class="social_icons_svg"><use xlink:href="#twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://www.instagram.com/twiva_influence" title="Follow Twiva on Instagram" aria-label="Follow Twiva on Instagram">
+                                 <a href="https://www.instagram.com/twiva_influence" target="_blank" title="Follow Twiva on Instagram" aria-label="Follow Twiva on Instagram">
                                      <svg class="social_icons_svg"><use xlink:href="#instagram" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://www.linkedin.com/company/twiva/" title="Follow Twiva on Linkedin" aria-label="Follow Twiva on Linkedin">
+                                 <a href="https://www.linkedin.com/company/twiva/" target="_blank" title="Follow Twiva on Linkedin" aria-label="Follow Twiva on Linkedin">
                                      <svg class="social_icons_svg"><use xlink:href="#linkedin" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://pinterest.com/Twiva_Influence/" title="Follow Twiva on Pinterest" aria-label="Follow Twiva on Pinterest">
+                                 <a href="https://pinterest.com/Twiva_Influence/" target="_blank" title="Follow Twiva on Pinterest" aria-label="Follow Twiva on Pinterest">
                                      <svg class="social_icons_svg"><use xlink:href="#pinterest" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
                              <li>
-                                 <a href="https://www.youtube.com/channel/UC2B-2juL3EjZVaOzreJ9Iow" title="Follow Twiva on Youtube" aria-label="Follow Twiva on Youtube">
+                                 <a href="https://www.youtube.com/channel/UC2B-2juL3EjZVaOzreJ9Iow" target="_blank" title="Follow Twiva on Youtube" aria-label="Follow Twiva on Youtube">
                                      <svg class="social_icons_svg"><use xlink:href="#youtube" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
                                  </a>
                              </li>
@@ -113,7 +125,7 @@
                      </div>
                      <div class="footer_bottom_grid_right">
                          <div class="footer_logo"><img src="<?php echo get_template_directory_uri(); ?>/images/twiva.svg" alt=""></div>
-                         <div class="copyright">Twiva &copy; 2025. All rights reserved.</div>
+                         <div class="copyright">&copy; 2025. All rights reserved.</div>
                      </div>
                  </div>
              </div>
@@ -142,6 +154,11 @@
                 <symbol id="youtube" viewBox="0 0 24 17" xmlns="http://www.w3.org/2000/svg">
                     <path d="M23.7609 3.64219C23.7609 3.64219 23.5266 1.9875 22.8047 1.26094C21.8906 0.304688 20.8688 0.3 20.4 0.24375C17.0438 -1.3411e-07 12.0047 0 12.0047 0H11.9953C11.9953 0 6.95625 -1.3411e-07 3.6 0.24375C3.13125 0.3 2.10938 0.304688 1.19531 1.26094C0.473438 1.9875 0.24375 3.64219 0.24375 3.64219C0.24375 3.64219 0 5.5875 0 7.52813V9.34687C0 11.2875 0.239062 13.2328 0.239062 13.2328C0.239062 13.2328 0.473437 14.8875 1.19062 15.6141C2.10469 16.5703 3.30469 16.5375 3.83906 16.6406C5.76094 16.8234 12 16.8797 12 16.8797C12 16.8797 17.0438 16.8703 20.4 16.6313C20.8688 16.575 21.8906 16.5703 22.8047 15.6141C23.5266 14.8875 23.7609 13.2328 23.7609 13.2328C23.7609 13.2328 24 11.2922 24 9.34687V7.52813C24 5.5875 23.7609 3.64219 23.7609 3.64219ZM9.52031 11.5547V4.80937L16.0031 8.19375L9.52031 11.5547Z"/>
                 </symbol>
+                <symbol id="user" viewBox="0 0 20 22" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.94446 13.5869C7.49825 11.4711 12.002 11.4711 15.5558 13.5869C16.1817 13.9596 17.6003 14.6743 18.507 15.5615C18.9686 16.0134 19.4077 16.6093 19.4874 17.3389C19.5722 18.1146 19.2337 18.8424 18.5548 19.4893C17.3834 20.6053 15.9776 21.5 14.1593 21.5H5.34094C3.52272 21.4999 2.11685 20.6053 0.945435 19.4893C0.266605 18.8424 -0.0719316 18.1146 0.0128174 17.3389C0.0925596 16.6093 0.53164 16.0134 0.993286 15.5615C1.89988 14.6743 3.31849 13.9596 3.94446 13.5869ZM14.7892 14.876C11.708 13.0414 7.79221 13.0413 4.71106 14.876C3.92232 15.3456 2.77898 15.9125 2.04211 16.6338C1.68203 16.9863 1.52859 17.2773 1.50403 17.502C1.48459 17.6803 1.53019 17.9742 1.98059 18.4033C3.01635 19.3901 4.06862 19.9999 5.34094 20H14.1593C15.4316 20 16.4839 19.3901 17.5197 18.4033C17.9701 17.9742 18.0157 17.6803 17.9962 17.502C17.9717 17.2773 17.8182 16.9863 17.4581 16.6338C16.7212 15.9125 15.5779 15.3456 14.7892 14.876ZM9.75012 0C12.6496 3.22139e-08 15.0001 2.35051 15.0001 5.25C15.0001 8.14949 12.6496 10.5 9.75012 10.5C6.85068 10.4999 4.50012 8.14946 4.50012 5.25C4.50012 2.35054 6.85068 6.39108e-05 9.75012 0ZM9.75012 1.5C7.67911 1.50006 6.00012 3.17897 6.00012 5.25C6.00012 7.32103 7.67911 8.99994 9.75012 9C11.8212 9 13.5001 7.32107 13.5001 5.25C13.5001 3.17893 11.8212 1.5 9.75012 1.5Z" fill="#F844CE"/>
+                </symbol>
+
+
             </svg>
         </div>
 

@@ -11,7 +11,9 @@ function mytheme_register_menus() {
         'other_menu' => __( 'Other Menu', 'mytheme' ),
     ) );
 }
-add_action( 'after_setup_theme', 'mytheme_register_menus' );
+add_action( 'init', 'mytheme_register_menus' );
+
+//add_action( 'after_setup_theme', 'mytheme_register_menus' );
 
 /* Disable WordPress Admin Bar for all users */
 add_filter( 'show_admin_bar', '__return_false' );
@@ -101,11 +103,6 @@ function cptui_register_my_cpts() {
 }
 
 add_action( 'init', 'cptui_register_my_cpts' );
-
-
-
-
-
 
 
 

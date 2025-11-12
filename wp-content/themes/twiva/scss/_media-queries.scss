@@ -9,6 +9,9 @@
 	.header {
 		//background:red;
 	}
+	.wrap {
+		max-width: 1320px;
+	}
 }//Max width 1600
 
 
@@ -16,11 +19,29 @@
 	.header {
 		//background:green;
 	}
+	.wrap {
+		max-width:none;
+		padding:0 2em;
+	}
 }//Max width 1280
 
 @media only screen and (max-width: 1280px){
 	.header {
 		//background:blue;
+	}
+	.footer {
+		padding-bottom: 3rem;
+		&_upper {
+			padding: 3rem 0;
+			&_grid {
+				grid-gap: 1rem;
+			}
+		}
+		&_logo{
+			img {
+				max-width: 450px;
+			}
+		}
 	}
 }//Max width 1280
 
@@ -29,6 +50,15 @@
 	.header {
 		//background:blueviolet;
 	}
+	.wrap {
+		padding: 0 1.5em;
+	}
+	.main-menu {
+		gap: 1.2rem;
+		li>a{
+			padding: 0 14px;
+		}
+	}
 }//Max width 1100
 
 
@@ -36,12 +66,81 @@
 	.header {
 		//background:orange;
 	}
+	.header_middle{
+		display: none;
+	}
+	.login_btn{
+		display: none;
+	}
+	.menu_toggle, .mobile_login_btn{
+		display: flex;
+	}
+	.site_logo{
+		img {
+			max-width: 100px;
+		}
+	}
+	.footer_upper_grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
 }//max width 960
 
 @media only screen and (max-width: 768px){
 	.header {
 		//background:deepskyblue;
 	}
+	.wrap {
+		padding: 0 1.2em;
+	}
+	.footer {
+		padding-bottom: 2rem;
+		&_upper {
+			padding: 2rem 0;
+			&_grid {
+				grid-template-columns: repeat(1, 1fr);
+			}
+		}
+		&_bottom{
+			&_grid{
+				display: block;
+				&_left{
+					margin-bottom:50px;
+				}
+			}
+		}
+		&_logo{
+			img {
+				max-width: none;
+			}
+		}
+		h4{
+			margin-bottom:10px;
+			cursor: pointer;
+			&.accordion_toggle{
+				&:after{
+					display: block;
+				}
+			}
+		}
+		.footer_acc_content{
+			display: none;
+			&.active{
+				display: block;
+			}
+		}
+
+	}
+
+	.social_icons {
+		display: flex;
+		gap: 12px;
+		justify-content: space-between;
+		li{
+			margin-right:0;
+		}
+	}
+
+
 }//max width 768
 
 
@@ -49,12 +148,22 @@
 	.header {
 		//background:darkblue;
 	}
+	.wrap {
+		padding: 0 1em;
+	}
+	.site_logo img {
+		max-width: 90px;
+	}
+
 }//max 500px
 
 
 @media only screen and (max-width: 330px){
 	.header {
 		//background:chartreuse;
+	}
+	.mobile_menu a{
+		font-size: 1em;
 	}
 }//max 330px
 
