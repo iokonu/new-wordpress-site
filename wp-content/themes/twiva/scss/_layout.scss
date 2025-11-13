@@ -488,6 +488,7 @@
 .hero_banner{
   position: relative;
   opacity: 0;
+  background:#FFF1FD;
   visibility: hidden;
   transition: opacity 1s ease;
   -webkit-transition: opacity 1s ease;
@@ -599,15 +600,153 @@
 
 .section{
   padding:5rem 0;
+  &.hm_parallax{
+    position: relative;
+    figure {
+      margin: 0;
+    }
+    .wrap{
+      max-width:960px;
+      position: relative;
+      z-index:1;
+      display: grid;
+      grid-template-columns:1.5fr 1fr;
+      grid-gap:4rem;
+      align-items: center;
+      img{
+        width:100%;
+        height: auto;
+      }
+    }
+  }
+  &.social_store_front{
+    &:before{
+      content:"";
+      position: absolute;
+      left:0;
+      bottom:0;
+      width:100%;
+      height:300px;
+      background:url("../images/social-store-front-tetris.svg") no-repeat left bottom;
+      background-size:cover;
+    }
+  }
+  &.parallax_twiva_pay{
+    &:before{
+      content:"";
+      position: absolute;
+      left:0;
+      bottom:0;
+      width:100%;
+      height:100%;
+      background:url("../images/get-paid-faster.svg") no-repeat center center;
+      background-size:100% 100%;
+    }
+  }
+  &.creative_brandbox{
+    padding-bottom:0;
+    .wrap{
+      grid-template-columns:1fr 1.5fr;
+    }
+    &:before{
+      content:"";
+      position: absolute;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      background:url("../images/find_brand_tetris.svg") no-repeat left top;
+      background-size:cover;
+    }
+
+    .parallax_image{
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  &.parallax_twiva_academy{
+    padding-bottom:0;
+    &:before{
+      content:"";
+      position: absolute;
+      left:0;
+      bottom:0;
+      width:100%;
+      height:100%;
+      background:url("../images/go-pro-tetris.svg") no-repeat center center;
+      background-size:cover;
+    }
+    .wrap{
+      grid-template-columns:1fr 1.5fr;
+    }
+    .parallax_image{
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+  &.vc_section {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
   &_title{
-    font-family:$fontSemiBold;
+    font-family:$fontHeavy;
     font-weight: normal;
-    font-size:2.6em;
-    line-height:1.2;
-    margin-bottom:20px;
+    font-size:3.5em;
+    line-height:1.1;
+    text-align: center;
+    max-width:1200px;
+    margin:auto;
+    margin-bottom:40px !important;
+  }
+  &_subtitle{
+    font-family:$fontRegular;
+    font-weight: normal;
+    font-size:2em;
+    margin-bottom:20px !important;
+    text-align: center;
   }
   &_excerpt{
     margin-bottom:30px;
+    font-size:1.5em;
+  }
+}
+
+.parallax_heading{
+  font-family:$fontBold;
+  font-weight: normal;
+  font-size:2em;
+  line-height:1.1;
+  color:$white;
+  margin-bottom:30px !important;
+}
+.parallax_except{
+  margin-bottom:30px !important;
+  color:$white;
+}
+
+.link_button{
+  &.vc_do_btn{
+    margin-bottom:0;
+    .vc_general{
+      background:transparent;
+      color:$pink;
+      border: none;
+      @extend .inline_block;
+      padding:12px 20px;
+      font-family:$fontBold;
+      font-size:1.2em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      @include animation;
+      &:hover{
+        background:$pink;
+        text-decoration: none !important;
+        color:#38081D !important;
+      }
+    }
   }
 }
 
@@ -783,4 +922,31 @@
   color:rgba(255,255,255,0.8);
   font-family:$fontLight;
   font-size:0.875em;
+}
+
+.callout_section{
+  background:$orange;
+  padding:5rem 0 200px 0;
+  text-align:center;
+  position: relative;
+  &:after{
+    content:'';
+    position: absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:216px;
+    background:url("../images/footer-pattern.svg") repeat-x left bottom;
+    background-size: contain;
+  }
+  .wrap{
+    max-width:980px;
+    position: relative;
+    z-index: 1;
+  }
+  .section_title{
+    font-family:$fontSemiBold;
+    font-size:3em;
+    max-width:80%;
+  }
 }

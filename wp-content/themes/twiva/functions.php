@@ -18,9 +18,9 @@ add_action( 'init', 'mytheme_register_menus' );
 /* Disable WordPress Admin Bar for all users */
 add_filter( 'show_admin_bar', '__return_false' );
 
-//add_action( 'wp_enqueue_scripts', function() {
-//    wp_deregister_style( 'js_composer_front' );
-//}, 100 );
+add_action( 'wp_enqueue_scripts', function() {
+    wp_deregister_style( 'js_composer_front' );
+}, 100 );
 
 function add_page_slug_body_class( $classes ) {
     if ( is_page() ) {

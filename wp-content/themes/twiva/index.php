@@ -54,9 +54,13 @@ get_header();
     ?>
 </main>
 
-<section class="section">
+<section class="callout_section">
     <div class="wrap">
-        Lorem
+        <h3 class="section_title">Ready to Make Your Creativity Work for You?</h3>
+        <p class="section_excerpt">
+            Join thousands of creators already growing with Twiva.
+        </p>
+        <a href="" class="primary_cta"><span>Join As A Creator</span></a>
     </div>
 </section>
 
