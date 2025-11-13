@@ -616,6 +616,16 @@
   color:$white;
   padding-bottom:4rem;
   position: relative;
+  &:before{
+    content:"";
+    position: absolute;
+    left:0;
+    top:0;
+    width:438px;
+    height: 334px;
+    background:url("../images/footer-before.svg") no-repeat center center;
+    background-size: cover;
+  }
   &:after{
     content:"";
     position: absolute;
@@ -624,7 +634,7 @@
     width:438px;
     height: 334px;
     margin-top:-167px;
-    background:url("../images/footer-bg.svg") no-repeat center center;
+    background:url("../images/footer-after.svg") no-repeat center center;
     background-size: cover;
   }
   .wrap{
