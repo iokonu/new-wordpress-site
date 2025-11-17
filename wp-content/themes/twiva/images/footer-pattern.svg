@@ -1,9 +1,11 @@
 <svg width="730" height="240" viewBox="0 0 730 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 0H730V240H0V0Z" fill="#38081D"/>
-<path d="M0 240H80V0H0V240Z" fill="#FFE3D2"/>
-<path d="M650 240H730V0H650V240Z" fill="#FFE3D2"/>
-<path d="M570 160H650V0H570V160Z" fill="#FFE3D2"/>
-<path d="M80 80H570V0H80V80Z" fill="#FFE3D2"/>
-<path d="M240 125H320V45H240V125Z" fill="#FFE3D2"/>
-<path d="M320 125H400V45H320V125Z" fill="#FFE3D2"/>
+<g clip-path="url(#clip0_2162_7368)">
+<rect x="-2" y="-2" width="735" height="242" fill="#FFE3D2"/>
+<path d="M80.5 79V240H649V159H569.5V79H320.5V124H240V79H80.5Z" fill="#38081D"/>
+</g>
+<defs>
+<clipPath id="clip0_2162_7368">
+<rect width="730" height="240" fill="white"/>
+</clipPath>
+</defs>
 </svg>
