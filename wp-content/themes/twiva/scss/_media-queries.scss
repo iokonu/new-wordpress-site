@@ -80,6 +80,15 @@
 	.hero_banner_item:after {
 		height: 204px;
 	}
+	#sts-main,
+	#sts-scroll_container,
+	[data-pause] {
+		transform: none !important;
+	}
+
+	.sts-pause-wrap {
+		height: auto !important;
+	}
 }//Max width 1100
 
 

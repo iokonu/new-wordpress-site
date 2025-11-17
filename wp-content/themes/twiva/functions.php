@@ -77,42 +77,6 @@ function cptui_register_my_cpts() {
 
     register_post_type( "home_banner", $args );
 
-    /**
-     * Post Type: Our Services
-     */
-
-    $labels = [
-        "name" => esc_html__( "Our Services", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Our Services", "PsychosocialIntervention" ),
-    ];
-
-    $args = [
-        "label" => esc_html__( "Our Services", "PsychosocialIntervention" ),
-        "labels" => $labels,
-        "description" => "",
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
-        "has_archive" => false,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "services", "with_front" => true ],
-        "query_var" => true,
-        "menu_icon" => "dashicons-image-filter",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
-        "show_in_graphql" => false,
-    ];
-    register_post_type( "services", $args );
 }
 
 add_action( 'init', 'cptui_register_my_cpts' );
@@ -127,50 +91,6 @@ function add_file_types_to_uploads($file_types){
     return $file_types;
 }
 add_filter('upload_mimes', 'add_file_types_to_uploads');
-
-function cptui_register_my_cpts_mission() {
-
-    /**
-     * Post Type: Mission & Vision.
-     */
-
-    $labels = [
-        "name" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
-    ];
-
-    $args = [
-        "label" => esc_html__( "Mission & Vision", "PsychosocialIntervention" ),
-        "labels" => $labels,
-        "description" => "Use this to add Mission and Vision",
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
-        "has_archive" => false,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "mission", "with_front" => true ],
-        "query_var" => true,
-        "menu_icon" => "dashicons-networking",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
-        "show_in_graphql" => false,
-    ];
-
-    register_post_type( "mission", $args );
-}
-
-add_action( 'init', 'cptui_register_my_cpts_mission' );
-
 
 
 function cptui_register_my_cpts_partners() {

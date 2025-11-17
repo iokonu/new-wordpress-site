@@ -37,7 +37,7 @@
             ?>
         </div>
         <div class="site_content">
-            <header class="header">
+            <header class="header sts-fixed">
                 <div class="wrap">
                     <div class="header_left">
                         <a href="<?php echo home_url(); ?>" class="site_logo" title="Twiva - Africa's Platform for Creators" aria-label="Twiva - Africa's Platform for Creators">

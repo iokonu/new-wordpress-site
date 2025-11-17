@@ -31,5 +31,14 @@ $(document).ready(function() {
     });
     // Hero banner slider animation
 
+    $('.primary_cta').each(function() {
+        var $this = $(this);
+
+        // Only wrap if it doesn't already contain a span
+        if ($this.find('span').length === 0) {
+            $this.wrapInner('<span></span>');
+        }
+    });
+
 });
 

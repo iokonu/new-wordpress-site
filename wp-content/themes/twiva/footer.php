@@ -4,6 +4,7 @@
 **/
 
 ?>
+     <div class="callout_section_tetris"></div>
       <footer class="footer">
           <div class="footer_upper">
               <div class="wrap">
@@ -168,6 +169,7 @@
         <script src="<?php echo get_template_directory_uri(); ?>/js/jquery-3.6.0.js" type="text/javascript"></script>
         <script src="<?php echo get_template_directory_uri(); ?>/js/bootstrap.min.js" type="text/javascript"></script>
         <script src="<?php echo get_template_directory_uri(); ?>/js/slick.min.js" type="text/javascript"></script>
+        <script src="<?php echo get_template_directory_uri(); ?>/js/jquery.scrollToStyle.js" type="text/javascript"></script>
         <script src="<?php echo get_template_directory_uri(); ?>/js/main.js" type="text/javascript"></script>
 	</body>
 </html>
