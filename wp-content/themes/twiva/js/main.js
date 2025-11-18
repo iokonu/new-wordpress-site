@@ -40,5 +40,58 @@ $(document).ready(function() {
         }
     });
 
+    $('.about_nav a').on('click', function (e) {
+        e.preventDefault();
+        var linkEl   = $(this);
+        var targetId = linkEl.attr('href');
+        var targetEl = $(targetId);
+        $('.about_nav a').removeClass('active');
+        linkEl.addClass('active');
+        if (targetEl.length) {
+            $('html, body').animate({
+                scrollTop: targetEl.offset().top
+            }, 700);
+        }
+        history.replaceState(null, null, ' ');
+    });
+    // About scroll to effect
+
+
+    $(".values_ssaslider").slick({
+        arrows: false,
+        dots: true,
+        infinite: false,
+        speed: 300,
+        slidesToShow: 1,
+    });
+
+
 });
 
+$(window).on('scroll', function () {
+    var scrollPos = $(window).scrollTop();
+    var windowHeight = $(window).height();
+
+    $('.about_nav a').each(function () {
+
+        var linkEl = $(this);
+        var targetId = linkEl.attr('href');
+        var targetEl = $(targetId);
+
+        if (targetEl.length) {
+            var sectionTop    = targetEl.offset().top;
+            var sectionHeight = targetEl.outerHeight();
+
+            // 50% of the section height
+            var halfwayPoint = sectionTop + (sectionHeight / 2);
+
+            // If halfway point enters viewport, mark active
+            if (scrollPos + windowHeight / 2 >= halfwayPoint &&
+                scrollPos < sectionTop + sectionHeight) {
+
+                $('.about_nav a').removeClass('active');
+                linkEl.addClass('active');
+            }
+        }
+    });
+});

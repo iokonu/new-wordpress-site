@@ -6,100 +6,139 @@
 
 get_header();
 ?>
-
-
-<section class="inner_page_hero">
+<div class="about_page">
     <div class="wrap">
-        <div>
-            <h1 class="section_title"><?php the_title() ?></h1>
-        </div>
+        <ul class="about_nav sts-fixed">
+            <li><a href="#our-story" class="active">Our Story</a></li>
+            <li><a href="#our-mission">Our Mission & Vision</a></li>
+            <li><a href="#our-partners">Our Partners</a></li>
+            <li><a href="#our-values">Our Values</a></li>
+        </ul>
     </div>
-</section>
 
-
-<section class="section">
-    <div class="wrap">
-        <div class="about_page_grid">
-            <div class="about_page_grid_image"><img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title() ?>"></div>
-            <div class="about_page_grid_content">
-                <?php the_content(); ?>
-            </div>
-        </div>
-    </div>
-</section>
-
-<?php
-$why_args = array( 'post_type' => 'our_values');
-$why_loop = new WP_Query($why_args );
-if ( $why_loop->have_posts() ):	?>
-    <section class="section our_values_section">
-        <div class="wrap">
-            <h3 class="section_title">Our Values</h3>
-            <ul class="our_values">
-                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
-                    <li class="our_values_item">
-                        <div class="our_values_icon"><img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title() ?>"></div>
-                        <h4><?php the_title() ?></h4>
-                        <?php the_content(); ?>
-                    </li>
-                <?php endwhile;?>
-            </ul>
-        </div>
-    </section>
-<?php endif; ?>
-
-
-<?php get_template_part('template-parts/our-mission-vision'); ?>
-
-
-
-<?php
-$why_args = array( 'post_type' => 'our_team');
-$why_loop = new WP_Query($why_args );
-if ( $why_loop->have_posts() ):	?>
-    <section class="section our_team">
-    <div class="wrap">
-    <h3 class="section_title">Our Team</h3>
-        <ul class="our_team_member">
-        <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
-            <li>
-                <a href="" data-toggle="modal" data-target="#team-<?php echo $id; ?>" title="Click to learn more about <?php the_title() ?>" aria-label="Click to learn more about <?php the_title() ?>">
-                    <div class="our_team_member_image"><img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title() ?>"></div>
-                    <div class="our_team_member_info">
-                        <h4><?php the_title() ?></h4>
-                        <?php the_excerpt(); ?>
+    <div id="our-story" class="custom-h-100 about_page_story">
+        <div class="wrap custom-pos-center">
+            <div class="parallax_grid">
+                <div class="parallax_grid_image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/images/for-brands.png" alt="">
+                </div>
+                <div class="parallax_grid_content">
+                    <h4 class="parallax_grid_content_title">Welcome to the creator revolution </h4>
+                    <div class="parallax_grid_content_wysiwyg">
+                        <p>
+                            Twiva is the only creator-first ecosystem built to turn creativity into lasting value powered by technology, fuelled by community, and designed for the long game.
+                        </p>
+                        <p>
+                            We don’t just connect creators to opportunities; we equip them with the tools, networks, and financial infrastructure to learn, earn, grow, and scale.
+                        </p>
+                        <p>
+                            From skills t hat sharpen their craft to technology t hat powers t heir next move, Twiva creates the conditions for influence to become impact.
+                        </p>
                     </div>
-                </a>
-            </li>
-        <?php endwhile;?>
-    </ul>
-    </div>
-    </section>
-<?php endif; ?>
-
-
-<?php
-query_posts(array(
-    'post_type' => 'our_team'
-));
-while (have_posts()) : the_post(); ?>
-    <div class="modal fade in" id="team-<?php echo $id; ?>">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <a href="" class="close_modal" data-dismiss="modal"></a>
-                    <h4><?php the_title() ?> - <?php the_excerpt(); ?></h4>
-                </div>
-                <div class="modal-body">
-                    <?php the_content(); ?>
                 </div>
             </div>
         </div>
     </div>
-<?php endwhile; ?>
 
-<?php get_template_part('template-parts/our-partners'); ?>
+    <div id="our-mission" data-pause="1" class="custom-h-100 about_page_mission">
+        <div class="wrap custom-pos-center">
+           <div class="mission_grid">
+               <div class="mission_sticker"></div>
+               <div class="mission_grid_col">
+                   <div class="mission_grid_col_icon">
+                       <img src="<?php echo get_template_directory_uri(); ?>/images/vision.svg" alt="">
+                   </div>
+                   <h4>Our Vision</h4>
+                   <p>
+                       To unlock lasting value at every stage of the creator journey, building a trusted, tech-enabled ecosystem where creators, brands, and agencies thrive together
+                   </p>
+               </div>
+               <div class="mission_grid_col">
+                   <div class="mission_grid_col_icon">
+                       <img src="<?php echo get_template_directory_uri(); ?>/images/mission.svg" alt="">
+                   </div>
+                   <h4>Our Mission</h4>
+                   <p>
+                       To empower creators with enduring access to opportunities, tools, and support that help them grow, scale, and build lasting success
+                   </p>
+               </div>
+               <div class="mission_grid_col">
+                   <div class="mission_grid_col_icon">
+                       <img src="<?php echo get_template_directory_uri(); ?>/images/compass.svg" alt="">
+                   </div>
+                   <h4>Our Core Purpose</h4>
+                   <p>
+                       Twiva exists to unlock the true value of the creator economy, empowering creators with a connected ecosystem and full stack of support to build sustainable growth
+                   </p>
+               </div>
+               <div class="mission_grid_col">
+                   <div class="mission_grid_col_icon">
+                       <img src="<?php echo get_template_directory_uri(); ?>/images/target.svg" alt="">
+                   </div>
+                   <h4>Our BHAG (Big Hairy Audacious Goal)</h4>
+                   <p>
+                       Achieve $50 million in annual recurring revenue by 2030 by empowering over 50,000 brands with market access and enabling 1,000,000 online creator entrepreneurs.
+                   </p>
+               </div>
+           </div>
+        </div>
+    </div>
 
+    <div id="our-partners" data-pause="1" class="custom-h-100 about_page_partners">
+        <div class="wrap custom-pos-center">
+            <div class="accordion" id="faqsAccordion">
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header">Strategic Partners</h4>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqsAccordion">
+                        <div class="accordion_item_body">
+                            <ul class="partner_logo">
+                                <li><img src="<?php echo get_template_directory_uri(); ?>/images/safaricom.png" alt=""></li>
+                                <li><img src="<?php echo get_template_directory_uri(); ?>/images/mpesa.png" alt=""></li>
+                                <li><img src="<?php echo get_template_directory_uri(); ?>/images/aliexpress.png" alt=""></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="our-values" data-pause="1" class="custom-h-100 about_page_values">
+        <div class="wrap custom-pos-center">
+            <div class="parallax_grid">
+                <div class="values_sticker"></div>
+                <div class="parallax_grid_image">
+                    <img src="<?php echo get_template_directory_uri(); ?>/images/our-values.png" alt="">
+                </div>
+                <div class="parallax_grid_content">
+                    <h4 class="parallax_grid_content_title">We Are a Dolphin, This Is How We Show Up</h4>
+                    <div class="values_slider">
+                        <div class="values_slider_item">
+                            <div class="values_slider_item_header">
+                                <div class="values_slider_item_header_icon">
+                                    <img src="<?php echo get_template_directory_uri(); ?>/images/wings.svg" alt="">
+                                </div>
+                                <div class="values_slider_item_header_content">
+                                    <h4>The Caretaker</h4>
+                                    <p>Customer Centricity:</p>
+                                </div>
+                            </div>
+                            <div class="values_slider_item_content">
+                                <h4>Dolphins aren't just crowd-pleasers; they're caretakers. </h4>
+                                <p>
+                                    Known for their protective instincts, they guide swimmers to safety and alert people to danger. At Twiva, we carry the same instinct for care.
+                                </p>
+                                <p>
+                                    We're deeply committed to the success of our creators and brands—going beyond the surface to delight, support, and empower our community at every turn.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php
 get_footer();
