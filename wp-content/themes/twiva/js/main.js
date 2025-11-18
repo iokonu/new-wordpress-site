@@ -71,6 +71,7 @@ $(document).ready(function() {
 $(window).on('scroll', function () {
     var scrollPos = $(window).scrollTop();
     var windowHeight = $(window).height();
+    var headerOffset = 80;
 
     $('.about_nav a').each(function () {
 
@@ -79,13 +80,11 @@ $(window).on('scroll', function () {
         var targetEl = $(targetId);
 
         if (targetEl.length) {
-            var sectionTop    = targetEl.offset().top;
+            var sectionTop    = targetEl.offset().top - headerOffset;
             var sectionHeight = targetEl.outerHeight();
 
-            // 50% of the section height
             var halfwayPoint = sectionTop + (sectionHeight / 2);
 
-            // If halfway point enters viewport, mark active
             if (scrollPos + windowHeight / 2 >= halfwayPoint &&
                 scrollPos < sectionTop + sectionHeight) {
 
@@ -95,3 +94,4 @@ $(window).on('scroll', function () {
         }
     });
 });
+
