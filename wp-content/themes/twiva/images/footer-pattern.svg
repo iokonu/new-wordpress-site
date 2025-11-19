@@ -1,10 +1,14 @@
 <svg width="730" height="240" viewBox="0 0 730 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_2162_7368)">
-<rect x="-2" y="-2" width="735" height="242" fill="#FFE3D2"/>
+<g clip-path="url(#clip0_2194_6721)">
+<mask id="mask0_2194_6721" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="730" height="240">
+<path d="M730 0H0V240H730V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_2194_6721)">
 <path d="M80.5 79V240H649V159H569.5V79H320.5V124H240V79H80.5Z" fill="#38081D"/>
 </g>
+</g>
 <defs>
-<clipPath id="clip0_2162_7368">
+<clipPath id="clip0_2194_6721">
 <rect width="730" height="240" fill="white"/>
 </clipPath>
 </defs>

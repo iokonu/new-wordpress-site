@@ -4,7 +4,6 @@
 **/
 
 ?>
-     <div class="callout_section_tetris"></div>
       <footer class="footer">
           <div class="footer_upper">
               <div class="wrap">

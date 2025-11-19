@@ -57,10 +57,9 @@ $(document).ready(function() {
     // About scroll to effect
 
 
-    $(".values_ssaslider").slick({
+    $(".values_slider").slick({
         arrows: false,
         dots: true,
-        infinite: false,
         speed: 300,
         slidesToShow: 1,
     });
@@ -94,40 +93,35 @@ $(window).on('scroll', function () {
         }
     });
 
-    $(window).on("scroll", function () {
-        var $nav = $(".about_nav");
-        var $parent = $(".about_page"); // ← updated parent selector
+    var $nav = $(".about_nav");
+    var $parent = $(".about_sections");
 
-        var navHeight = $nav.outerHeight();
-        var parentTop = $parent.offset().top;
-        var parentHeight = $parent.outerHeight();
-        var scrollTop = $(window).scrollTop();
+    var navHeight = $nav.outerHeight();
+    var parentTop = $parent.offset().top;
+    var parentHeight = $parent.outerHeight();
+    var scrollTop = $(window).scrollTop();
 
-        var stopPoint = parentTop + parentHeight - navHeight - 20; // adjust 20 if needed
+    var stopPoint = parentTop + parentHeight - navHeight - 20; // adjust 20 if needed
 
-        // Stick while inside parent
-        if (scrollTop > parentTop - 130 && scrollTop < stopPoint) {
-            $nav.css({
-                position: "fixed",
-                top: "130px",
-                bottom: "auto"
-            });
-        }
-        // When reaching parent's bottom
-        else if (scrollTop >= stopPoint) {
-            $nav.css({
-                position: "absolute",
-                top: "auto",
-                bottom: "0"
-            });
-        }
-        // Before entering sticky zone
-        else {
-            $nav.css({
-                position: "static"
-            });
-        }
-    });
+    // Stick while inside parent
+    if (scrollTop > parentTop - 130 && scrollTop < stopPoint) {
+        $nav.css({
+            position: "fixed",
+            top: "130px",
+        });
+    }
+    // When reaching parent's bottom
+    else if (scrollTop >= stopPoint) {
+        $nav.css({
+            position: "absolute",
+        });
+    }
+    // Before entering sticky zone
+    else {
+        $nav.css({
+            position: "static"
+        });
+    }
 
 });
 

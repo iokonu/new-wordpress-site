@@ -568,6 +568,8 @@
   border: none;
   @extend .inline_block;
   padding:14px 50px;
+  min-width:200px;
+  text-align: center;
   font-family:$fontBold;
   font-size:1.2em;
   cursor: pointer;
@@ -610,7 +612,7 @@
 
 
 .section{
-  padding:5rem 0;
+  padding:120px 0;
   &.hm_parallax{
     position: relative;
     figure {
@@ -659,18 +661,6 @@
   }
 }
 
-.parallax_heading{
-  font-family:$fontBold;
-  font-weight: normal;
-  font-size:2em;
-  line-height:1.1;
-  color:$white;
-  margin-bottom:30px !important;
-}
-.parallax_except{
-  margin-bottom:30px !important;
-  color:$white;
-}
 
 .link_button{
   &.vc_do_btn{
@@ -870,13 +860,6 @@
   font-size:0.875em;
 }
 
-.callout_section_tetris{
-  width:100%;
-  height:216px;
-  background:url("../images/footer-pattern.svg") repeat-x left bottom;
-  background-size: contain;
-  margin-bottom: -50px;
-}
 
 .custom-progress {
   position:absolute;
@@ -892,18 +875,21 @@
   position: relative;
   z-index:1;
   display: grid;
-  grid-gap:2rem;
-  grid-template-columns:1fr 1fr;
+  grid-gap:3rem;
+  grid-template-columns:1.6fr 1fr;
   align-items: center;
+  max-width:960px;
+  margin: auto;
   width:100%;
   &_image{
     img{
-      width:auto;
-      height:60vh;
+      width:100%;
     }
   }
   &_content{
     text-align: left;
+    width:100%;
+    max-width:360px;
     &_logo{
       margin-bottom:30px;
       img{
@@ -916,12 +902,10 @@
        font-weight: normal;
        font-size:2em;
        line-height:1.1;
-       color:$white;
        margin-bottom:30px;
      }
      &_excerpt{
        margin-bottom:30px;
-       color:$white;
      }
   }
 }
@@ -951,6 +935,24 @@
 }
 
 .parallax{
+  &_twiva_commerce, &_twiva_commerce, &_twiva_influence, &_twiva_pay, &_twiva_academy{
+    min-height:100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    .parallax_grid{
+      &_image{
+        img {
+          width: 100%;
+          max-height: 80vh;
+          object-fit: contain;
+        }
+      }
+      &_content{
+        color:$white;
+      }
+    }
+  }
   &_twiva_commerce{
     background:#38081D;
     &:before{
@@ -977,6 +979,7 @@
       background-size:cover;
     }
     .parallax_grid{
+      grid-template-columns: 1fr 1.6fr;
       &_image{
         grid-column: 2;
         grid-row: 1;
@@ -996,9 +999,12 @@
       background:url("../images/twiva-pay-tetris.svg") no-repeat center center;
       background-size:cover;
     }
-    .parallax_image{
-      grid-column: 2;
-      grid-row: 1;
+    .parallax_grid{
+      grid-template-columns: 1fr 1.6fr;
+      &_image{
+        grid-column: 2;
+        grid-row: 1;
+      }
     }
   }
   &_twiva_academy{
@@ -1014,6 +1020,7 @@
       background-size:cover;
     }
     .parallax_grid{
+      grid-template-columns: 1fr 1.6fr;
       &_image{
         grid-column: 2;
         grid-row: 1;
@@ -1021,16 +1028,7 @@
     }
   }
   &_creative_box{
-    &:before{
-      content:"";
-      position: absolute;
-      left:0;
-      top:0;
-      width:100%;
-      height:100%;
-      //background:url("../images/find_brand_tetris.svg") no-repeat left top;
-      background-size:cover;
-    }
+    background:#FFF1FD;
   }
 }
 
@@ -1133,34 +1131,52 @@
 }
 
 .callout_section{
-  background:$orange;
-  max-width:980px;
-  padding-top:4rem;
-  margin: auto;
   text-align:center;
   position: relative;
   .section_title{
     font-family:$fontSemiBold;
     max-width:80%;
+    font-size:3em;
     margin-bottom:30px;
   }
   .section_excerpt{
     margin-bottom:30px;
   }
+  &_tetris{
+    width:100%;
+    height:216px;
+    background:$orange url("../images/footer-pattern.svg") repeat-x left bottom;
+  }
+  &_cta{
+    gap: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 .mission_sticker{
-  background:url("../images/100+fields-of-expertise.svg") no-repeat left bottom;
+  background:url("../images/100+fields-of-expertise.svg") no-repeat right bottom;
   background-size: cover;
   position: absolute;
-  left:-230px;
-  bottom:-5px;
-  height: 321px;
-  width:215px;
+  left: -220px;
+  bottom: 0;
+  height: 296px;
+  width: 200px;
+}
+
+.partners_sticker{
+  background:url("../images/our-partners.svg") no-repeat right bottom;
+  background-size: cover;
+  position: absolute;
+  left: -194px;
+  bottom: 0;
+  height: 414px;
+  width: 174px;
 }
 
 .values_sticker{
-  background:url("../images/we-are-dophine.svg") no-repeat left bottom;
+  background:url("../images/we-are-dophine.svg") no-repeat right bottom;
   background-size: cover;
   position: absolute;
   left:-200px;
@@ -1172,17 +1188,16 @@
 
 
 .about_nav{
-  position: sticky;
+  position: fixed;
   top: 130px;
   width: 200px;
+  z-index:22;
   li{
     display: block;
-    max-width:200px;
     a{
       display: block;
       background:transparent;
-      padding:12px 20px;
-      font-size:16px;
+      padding:12px 16px;
       cursor: pointer;
       font-family:$fontSemiBold;
       border-bottom:6px solid transparent;
@@ -1219,7 +1234,7 @@
     }
   }
   &_story, &_mission, &_partners, &_values{
-    height:100vh;
+    min-height:100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1241,7 +1256,35 @@
   &_values{
     background:#FFF1FD;
   }
+  .callout_section{
+    text-align: center;
+    background:#F3E5FF;
+    &_tetris{
+      background-color:#F3E5FF;
+    }
+  }
+}
 
+.home_page{
+  &_creators, &_brands{
+    min-height:100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:80px 0;
+    .wrap {
+      max-width:960px;
+    }
+    .callout_section{
+      margin-top:60px;
+    }
+  }
+  &_creators{
+    background:#FFE3D2;
+  }
+  &_brands{
+    background: #fff2eb;
+  }
 }
 
 .mission_grid{
@@ -1272,6 +1315,7 @@
 }
 
 .values_slider{
+  width:100%;
   &_item{
     &_header{
       display: grid;
@@ -1311,6 +1355,7 @@
 
 .accordion{
   width:100%;
+  position: relative;
   &_item {
     margin-bottom:15px;
     border: 1px solid #D489AA;

@@ -17,7 +17,7 @@
 
 get_header();
 ?>
-    <div data-pause="700vh" class="sts-section" data-minwidth="1100">
+    <div class="home_page">
         <div class="hero_banner">
         <?php
         $queried_object = get_queried_object();
@@ -44,16 +44,14 @@ get_header();
             <?php endwhile; ?>
         <?php endif; ?>
     </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top parallax_creative_box" data-persent="0,1" data-style="background-color:#FFF1FD; transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="1,16" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        <section class="section parallax_creative_box">
+            <div class="wrap">
                 <h2 class="section_subtitle">The Creative Toolbox</h2>
                 <h3 class="section_title">Everything you need to build, monetise, and grow your audience.</h3>
             </div>
-        </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top parallax_twiva_commerce" data-persent="15,16" data-style="transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="16,30" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        </section>
+        <div class="custom-screen-v parallax_twiva_commerce">
+           <div class="wrap">
                 <div class="parallax_grid">
                     <div class="parallax_grid_image">
                         <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-commerce.png" alt="">
@@ -67,9 +65,8 @@ get_header();
                 </div>
             </div>
         </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top parallax_twiva_influence" data-persent="30,31" data-style="transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="31,45" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        <div class="custom-screen-v parallax_twiva_influence">
+            <div class="wrap">
                 <div class="parallax_grid">
                     <div class="parallax_grid_image">
                         <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-influence.png" alt="">
@@ -83,9 +80,8 @@ get_header();
                 </div>
             </div>
         </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top parallax_twiva_pay" data-persent="45,46" data-style="transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="46,60" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        <div class="custom-screen-v parallax_twiva_pay">
+            <div class="wrap">
                 <div class="parallax_grid">
                     <div class="parallax_grid_image">
                         <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-pay.png" alt="">
@@ -99,9 +95,8 @@ get_header();
                 </div>
             </div>
         </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top parallax_twiva_academy" data-persent="60,61" data-style="transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="61,75" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        <div class="custom-screen-v parallax_twiva_academy">
+            <div class="wrap">
                 <div class="parallax_grid">
                     <div class="parallax_grid_image">
                         <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-academy.png" alt="">
@@ -115,86 +110,140 @@ get_header();
                 </div>
             </div>
         </div>
-        <div class="custom-screen-v custom-wh-100 custom-transition-700 custom-pos-top" data-persent="75,76" data-style="background-color:#FFF1FD; transform:translateY([100,0]%)">
-            <div class="custom-progress custom-transition-300" data-persent="76,100" data-style="width:[0,100]%"></div>
-            <div class="wrap custom-pos-center">
+        <section class="section parallax_creative_box">
+            <div class="wrap">
                 <h2 class="section_subtitle">Powering Every Side of the Creator Economy</h2>
                 <h3 class="section_title">Whether you're creating content, building a brand, or managing campaigns, we're here to fuel your success.</h3>
             </div>
-        </div>
-    </div>
-    <div class="segments">
-        <div class="wrap">
-            <ul class="segments_tabs nav" id="segmentTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link active"
-                       id="creators-tab"
-                       data-toggle="tab"
-                       href="#creators"
-                       role="tab"
-                       aria-controls="creators"
-                       aria-selected="true">
-                        For Creators
-                    </a>
-                </li>
-
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link"
-                       id="brands-tab"
-                       data-toggle="tab"
-                       href="#brands"
-                       role="tab"
-                       aria-controls="brands"
-                       aria-selected="false">
-                        For Brands & Agencies
-                    </a>
-                </li>
-            </ul>
-            <div class="segments_tab_content tab-content" id="segmentTabContent">
-                <div class="tab-pane fade show active"
-                     id="creators"
-                     role="tabpanel"
-                     aria-labelledby="creators-tab">
+        </section>
+        <div class="home_page_segments">
+            <div class="wrap">
+                <ul class="about_nav">
+                    <li><a href="#for-creators" class="active">For Creators</a></li>
+                    <li><a href="#for-brands">For Brands & Agencies</a></li>
+                </ul>
+            </div>
+            <div id="for-creators" class="home_page_creators">
+                <div class="wrap">
                     <div class="parallax_grid">
                         <div class="parallax_grid_image">
                             <img src="<?php echo get_template_directory_uri(); ?>/images/for-creators.png" alt="">
                         </div>
                         <div class="parallax_grid_content">
                             <h4 class="parallax_grid_content_title">Create Brilliantly, Earn Wisely</h4>
-                            <p class="parallax_grid_content_excerpt">Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.</p>
+                            <p class="parallax_grid_content_excerpt">
+                                Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.
+                            </p>
                             <a href="" class="inline_link">Learn More</a>
                         </div>
                     </div>
                     <div class="callout_section">
-                        <h3 class="section_title">Ready to Make Your Content Work for You?</h3>
+                        <h3 class="section_title">Ready to Make Your Creativity Work for You?</h3>
                         <p class="section_excerpt">Join thousands of creators already growing with Twiva.</p>
-                        <a href="" class="primary_cta">Join As A Creator</a>
+                        <div class="callout_section_cta">
+                            <a href="" class="primary_cta">Join As A Creator</a>
+                        </div>
                     </div>
                 </div>
-                <div class="tab-pane fade"
-                     id="brands"
-                     role="tabpanel"
-                     aria-labelledby="brands-tab">
+            </div>
+            <div id="for-brands" class="home_page_brands">
+                <div class="wrap">
                     <div class="parallax_grid">
                         <div class="parallax_grid_image">
                             <img src="<?php echo get_template_directory_uri(); ?>/images/for-brands.png" alt="">
                         </div>
                         <div class="parallax_grid_content">
                             <h4 class="parallax_grid_content_title">Skip the chaos. Control the outcome.</h4>
-                            <p class="parallax_grid_content_excerpt">Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data. </p>
+                            <div class="parallax_grid_content_wysiwyg">
+                                <p>
+                                    Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data.
+                                </p>
+                            </div>
                             <a href="" class="inline_link">Learn More</a>
                         </div>
                     </div>
                     <div class="callout_section">
                         <h3 class="section_title">Move Beyond Vanity Metrics To Achieve Real ROI.</h3>
                         <p class="section_excerpt">Get cutting-edge influencer marketing and social commerce solutions for your brand.</p>
-                        <a href="" class="primary_cta">Book A Demo</a>
+                        <div class="callout_section_cta">
+                            <a href="" class="primary_cta">Sign Up</a>
+                            <a href="" class="primary_cta">Book A Demo</a>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
+
+    <div class="callout_section_tetris"></div>
+<!--    <div class="segments">-->
+<!--        <div class="wrap">-->
+<!--            <ul class="segments_tabs nav" id="segmentTab" role="tablist">-->
+<!--                <li class="nav-item" role="presentation">-->
+<!--                    <a class="nav-link active"-->
+<!--                       id="creators-tab"-->
+<!--                       data-toggle="tab"-->
+<!--                       href="#creators"-->
+<!--                       role="tab"-->
+<!--                       aria-controls="creators"-->
+<!--                       aria-selected="true">-->
+<!--                        For Creators-->
+<!--                    </a>-->
+<!--                </li>-->
+<!---->
+<!--                <li class="nav-item" role="presentation">-->
+<!--                    <a class="nav-link"-->
+<!--                       id="brands-tab"-->
+<!--                       data-toggle="tab"-->
+<!--                       href="#brands"-->
+<!--                       role="tab"-->
+<!--                       aria-controls="brands"-->
+<!--                       aria-selected="false">-->
+<!--                        For Brands & Agencies-->
+<!--                    </a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--            <div class="segments_tab_content tab-content" id="segmentTabContent">-->
+<!--                <div class="tab-pane fade show active"-->
+<!--                     id="creators"-->
+<!--                     role="tabpanel"-->
+<!--                     aria-labelledby="creators-tab">-->
+<!--                    <div class="parallax_grid">-->
+<!--                        <div class="parallax_grid_image">-->
+<!--                            <img src="--><?php //echo get_template_directory_uri(); ?><!--/images/for-creators.png" alt="">-->
+<!--                        </div>-->
+<!--                        <div class="parallax_grid_content">-->
+<!--                            <h4 class="parallax_grid_content_title">Create Brilliantly, Earn Wisely</h4>-->
+<!--                            <p class="parallax_grid_content_excerpt">Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.</p>-->
+<!--                            <a href="" class="inline_link">Learn More</a>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="callout_section">-->
+<!--                        <h3 class="section_title">Ready to Make Your Content Work for You?</h3>-->
+<!--                        <p class="section_excerpt">Join thousands of creators already growing with Twiva.</p>-->
+<!--                        <a href="" class="primary_cta">Join As A Creator</a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="tab-pane fade"-->
+<!--                     id="brands"-->
+<!--                     role="tabpanel"-->
+<!--                     aria-labelledby="brands-tab">-->
+<!--                    <div class="parallax_grid">-->
+<!--                        <div class="parallax_grid_image">-->
+<!--                            <img src="--><?php //echo get_template_directory_uri(); ?><!--/images/for-brands.png" alt="">-->
+<!--                        </div>-->
+<!--                        <div class="parallax_grid_content">-->
+<!--                            <h4 class="parallax_grid_content_title">Skip the chaos. Control the outcome.</h4>-->
+<!--                            <p class="parallax_grid_content_excerpt">Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data. </p>-->
+<!--                            <a href="" class="inline_link">Learn More</a>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+<!---->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
 
 <!--    <main id="main-content">-->
 <!--        --><?php
