@@ -1,6 +1,7 @@
 .wrap {
   max-width: 1400px;
   margin: auto;
+  width:100%;
 }
 
 .hide{
@@ -1171,12 +1172,9 @@
 
 
 .about_nav{
-  position: fixed;
+  position: sticky;
   top: 130px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 1400px;
-  width: 100%;
+  width: 200px;
   li{
     display: block;
     max-width:200px;
@@ -1220,6 +1218,16 @@
       }
     }
   }
+  &_story, &_mission, &_partners, &_values{
+    height:100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top:80px;
+    .wrap {
+      max-width:960px;
+    }
+  }
   &_story{
     background:#F3E5FF;
   }
@@ -1228,10 +1236,12 @@
   }
   &_partners{
     background:#F3E5FF;
+
   }
   &_values{
     background:#FFF1FD;
   }
+
 }
 
 .mission_grid{
@@ -1304,23 +1314,22 @@
   &_item {
     margin-bottom:15px;
     border: 1px solid #D489AA;
-    background:$white;
     .accordion_item_header {
       font-family:$fontSemiBold;
       font-weight: normal;
-      font-size: 1.8em;
-      padding:15px 20px;
+      font-size: 1.7em;
+      padding:20px;
       text-align: left;
-      color:#38081D;
+      color:$pink;
       cursor: pointer;
       position: relative;
       background:transparent;
-      @include animation;
       &:before{
         width:50px;
         height:50px;
         @include border-radius(50%);
         background: url('../images/minus.svg') no-repeat center center;
+        background-size:20px;
         content:"";
         border:#F844CE solid 3px;
         position: absolute;
@@ -1328,30 +1337,26 @@
         right:20px;
         top:50%;
         margin-top:-25px;
-        @include animation;
-        transform: rotate(-180deg);
       }
+      background:$white;
       &.collapsed {
-        border-bottom: 1px solid transparent;
-        background: transparent;
+        background:transparent;
+        color:#38081D;
         &:before{
-          transform: rotate(0deg);
+          background-image: url("../images/plus.svg");
         }
       }
       &:hover {
-        color:$green;
-        &:before{
-          //background-color:#D4EBDA;
-        }
+        color:$pink;
       }
     }
     .accordion_item_body {
-      margin-top:-1px;
-      padding: 15px;
-      p{
-        margin-bottom:20px;
-      }
-
+      padding:0 20px 20px;
+    }
+  }
+  &-collapse{
+    &.show{
+      background:$white;
     }
   }
 }
@@ -1359,8 +1364,8 @@
 .partner_logo{
   list-style-type: none;
   display: flex;
+  gap:15px;
   flex-direction: row;
-  justify-content: space-between;
   white-space: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

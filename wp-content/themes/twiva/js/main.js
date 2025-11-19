@@ -93,5 +93,41 @@ $(window).on('scroll', function () {
             }
         }
     });
+
+    $(window).on("scroll", function () {
+        var $nav = $(".about_nav");
+        var $parent = $(".about_page"); // ← updated parent selector
+
+        var navHeight = $nav.outerHeight();
+        var parentTop = $parent.offset().top;
+        var parentHeight = $parent.outerHeight();
+        var scrollTop = $(window).scrollTop();
+
+        var stopPoint = parentTop + parentHeight - navHeight - 20; // adjust 20 if needed
+
+        // Stick while inside parent
+        if (scrollTop > parentTop - 130 && scrollTop < stopPoint) {
+            $nav.css({
+                position: "fixed",
+                top: "130px",
+                bottom: "auto"
+            });
+        }
+        // When reaching parent's bottom
+        else if (scrollTop >= stopPoint) {
+            $nav.css({
+                position: "absolute",
+                top: "auto",
+                bottom: "0"
+            });
+        }
+        // Before entering sticky zone
+        else {
+            $nav.css({
+                position: "static"
+            });
+        }
+    });
+
 });
 

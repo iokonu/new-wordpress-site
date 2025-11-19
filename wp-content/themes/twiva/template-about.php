@@ -8,16 +8,16 @@ get_header();
 ?>
 <div class="about_page">
     <div class="wrap">
-        <ul class="about_nav sts-fixed">
+        <ul class="about_nav">
             <li><a href="#our-story" class="active">Our Story</a></li>
             <li><a href="#our-mission">Our Mission & Vision</a></li>
             <li><a href="#our-partners">Our Partners</a></li>
             <li><a href="#our-values">Our Values</a></li>
         </ul>
     </div>
+    <div id="our-story" class="about_page_story">
+        <div class="wrap">
 
-    <div id="our-story" class="custom-h-100 about_page_story">
-        <div class="wrap custom-pos-center">
             <div class="parallax_grid">
                 <div class="parallax_grid_image">
                     <img src="<?php echo get_template_directory_uri(); ?>/images/for-brands.png" alt="">
@@ -40,8 +40,8 @@ get_header();
         </div>
     </div>
 
-    <div id="our-mission" data-pause="1" class="custom-h-100 about_page_mission">
-        <div class="wrap custom-pos-center">
+    <div id="our-mission" class="about_page_mission">
+        <div class="wrap">
            <div class="mission_grid">
                <div class="mission_sticker"></div>
                <div class="mission_grid_col">
@@ -84,12 +84,14 @@ get_header();
         </div>
     </div>
 
-    <div id="our-partners" data-pause="1" class="custom-h-100 about_page_partners">
-        <div class="wrap custom-pos-center">
-            <div class="accordion" id="faqsAccordion">
+    <div id="our-partners" class="about_page_partners">
+        <div class="wrap">
+            <div class="accordion" id="partnersAccordion">
                 <div class="accordion_item">
-                    <h4 class="accordion_item_header">Strategic Partners</h4>
-                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqsAccordion">
+                    <h4 class="accordion_item_header" data-toggle="collapse" data-target="#strategicPartners" aria-expanded="true" aria-controls="strategicPartners">
+                        Strategic Partners
+                    </h4>
+                    <div id="strategicPartners" class="accordion-collapse collapse show" aria-labelledby="strategicPartners" data-parent="#partnersAccordion">
                         <div class="accordion_item_body">
                             <ul class="partner_logo">
                                 <li><img src="<?php echo get_template_directory_uri(); ?>/images/safaricom.png" alt=""></li>
@@ -99,12 +101,79 @@ get_header();
                         </div>
                     </div>
                 </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#impactInvestors" aria-expanded="true" aria-controls="impactInvestors">
+                        Impact Investors
+                    </h4>
+                    <div id="impactInvestors" class="accordion-collapse collapse" aria-labelledby="impactInvestors" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#institutionalInvestors" aria-expanded="true" aria-controls="institutionalInvestors">
+                        Institutional Investors
+                    </h4>
+                    <div id="institutionalInvestors" class="accordion-collapse collapse" aria-labelledby="institutionalInvestors" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#programAccelerators" aria-expanded="true" aria-controls="programAccelerators">
+                        Programs Accelerators
+                    </h4>
+                    <div id="programAccelerators" class="accordion-collapse collapse" aria-labelledby="programAccelerators" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#paymentGateways" aria-expanded="true" aria-controls="paymentGateways">
+                        Payment Gateways
+                    </h4>
+                    <div id="paymentGateways" class="accordion-collapse collapse" aria-labelledby="paymentGateways" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#logisticFulfilment" aria-expanded="true" aria-controls="logisticFulfilment">
+                        Logistics & Fulfilment
+                    </h4>
+                    <div id="logisticFulfilment" class="accordion-collapse collapse" aria-labelledby="logisticFulfilment" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion_item">
+                    <h4 class="accordion_item_header collapsed" data-toggle="collapse" data-target="#financialInstitutions" aria-expanded="true" aria-controls="financialInstitutions">
+                        Financial Institutions
+                    </h4>
+                    <div id="financialInstitutions" class="accordion-collapse collapse" aria-labelledby="financialInstitutions" data-parent="#partnersAccordion">
+                        <div class="accordion_item_body">
+                            Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <div id="our-values" data-pause="1" class="custom-h-100 about_page_values">
-        <div class="wrap custom-pos-center">
+    <div id="our-values" class="about_page_values">
+        <div class="wrap">
             <div class="parallax_grid">
                 <div class="values_sticker"></div>
                 <div class="parallax_grid_image">
