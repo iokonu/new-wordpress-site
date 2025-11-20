@@ -40,12 +40,12 @@ $(document).ready(function() {
         }
     });
 
-    $('.about_nav a').on('click', function (e) {
+    $('.about_nav a, .segments_nav a').on('click', function (e) {
         e.preventDefault();
         var linkEl   = $(this);
         var targetId = linkEl.attr('href');
         var targetEl = $(targetId);
-        $('.about_nav a').removeClass('active');
+        $('.about_nav a, .segments_nav a').removeClass('active');
         linkEl.addClass('active');
         if (targetEl.length) {
             $('html, body').animate({
@@ -72,7 +72,7 @@ $(window).on('scroll', function () {
     var windowHeight = $(window).height();
     var headerOffset = 80;
 
-    $('.about_nav a').each(function () {
+    $('.about_nav a, .segments_nav a').each(function () {
 
         var linkEl = $(this);
         var targetId = linkEl.attr('href');
@@ -87,24 +87,24 @@ $(window).on('scroll', function () {
             if (scrollPos + windowHeight / 2 >= halfwayPoint &&
                 scrollPos < sectionTop + sectionHeight) {
 
-                $('.about_nav a').removeClass('active');
+                $('.about_nav a, .segments_nav a').removeClass('active');
                 linkEl.addClass('active');
             }
         }
     });
 
-    var $nav = $(".about_nav");
-    var $parent = $(".about_sections");
+    var $nav = $(".about_nav, .segments_nav");
+    var $parent = $(".about_sections, .home_page_segments");
 
     var navHeight = $nav.outerHeight();
     var parentTop = $parent.offset().top;
     var parentHeight = $parent.outerHeight();
     var scrollTop = $(window).scrollTop();
 
-    var stopPoint = parentTop + parentHeight - navHeight - 20; // adjust 20 if needed
+    var stopPoint = parentTop + parentHeight - navHeight - 130; // adjust 20 if needed
 
     // Stick while inside parent
-    if (scrollTop > parentTop - 130 && scrollTop < stopPoint) {
+    if (scrollTop > parentTop - 80 && scrollTop < stopPoint) {
         $nav.css({
             position: "fixed",
             top: "130px",
@@ -119,7 +119,7 @@ $(window).on('scroll', function () {
     // Before entering sticky zone
     else {
         $nav.css({
-            position: "static"
+            position: "absolute",
         });
     }
 

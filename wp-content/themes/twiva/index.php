@@ -118,7 +118,7 @@ get_header();
         </section>
         <div class="home_page_segments">
             <div class="wrap">
-                <ul class="about_nav">
+                <ul class="segments_nav">
                     <li><a href="#for-creators" class="active">For Creators</a></li>
                     <li><a href="#for-brands">For Brands & Agencies</a></li>
                 </ul>
@@ -173,77 +173,10 @@ get_header();
                 </div>
             </div>
         </div>
+        <div class="callout_section_tetris"></div>
     </div>
 
-    <div class="callout_section_tetris"></div>
-<!--    <div class="segments">-->
-<!--        <div class="wrap">-->
-<!--            <ul class="segments_tabs nav" id="segmentTab" role="tablist">-->
-<!--                <li class="nav-item" role="presentation">-->
-<!--                    <a class="nav-link active"-->
-<!--                       id="creators-tab"-->
-<!--                       data-toggle="tab"-->
-<!--                       href="#creators"-->
-<!--                       role="tab"-->
-<!--                       aria-controls="creators"-->
-<!--                       aria-selected="true">-->
-<!--                        For Creators-->
-<!--                    </a>-->
-<!--                </li>-->
-<!---->
-<!--                <li class="nav-item" role="presentation">-->
-<!--                    <a class="nav-link"-->
-<!--                       id="brands-tab"-->
-<!--                       data-toggle="tab"-->
-<!--                       href="#brands"-->
-<!--                       role="tab"-->
-<!--                       aria-controls="brands"-->
-<!--                       aria-selected="false">-->
-<!--                        For Brands & Agencies-->
-<!--                    </a>-->
-<!--                </li>-->
-<!--            </ul>-->
-<!--            <div class="segments_tab_content tab-content" id="segmentTabContent">-->
-<!--                <div class="tab-pane fade show active"-->
-<!--                     id="creators"-->
-<!--                     role="tabpanel"-->
-<!--                     aria-labelledby="creators-tab">-->
-<!--                    <div class="parallax_grid">-->
-<!--                        <div class="parallax_grid_image">-->
-<!--                            <img src="--><?php //echo get_template_directory_uri(); ?><!--/images/for-creators.png" alt="">-->
-<!--                        </div>-->
-<!--                        <div class="parallax_grid_content">-->
-<!--                            <h4 class="parallax_grid_content_title">Create Brilliantly, Earn Wisely</h4>-->
-<!--                            <p class="parallax_grid_content_excerpt">Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.</p>-->
-<!--                            <a href="" class="inline_link">Learn More</a>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="callout_section">-->
-<!--                        <h3 class="section_title">Ready to Make Your Content Work for You?</h3>-->
-<!--                        <p class="section_excerpt">Join thousands of creators already growing with Twiva.</p>-->
-<!--                        <a href="" class="primary_cta">Join As A Creator</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="tab-pane fade"-->
-<!--                     id="brands"-->
-<!--                     role="tabpanel"-->
-<!--                     aria-labelledby="brands-tab">-->
-<!--                    <div class="parallax_grid">-->
-<!--                        <div class="parallax_grid_image">-->
-<!--                            <img src="--><?php //echo get_template_directory_uri(); ?><!--/images/for-brands.png" alt="">-->
-<!--                        </div>-->
-<!--                        <div class="parallax_grid_content">-->
-<!--                            <h4 class="parallax_grid_content_title">Skip the chaos. Control the outcome.</h4>-->
-<!--                            <p class="parallax_grid_content_excerpt">Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data. </p>-->
-<!--                            <a href="" class="inline_link">Learn More</a>-->
-<!--                        </div>-->
-<!--                    </div>-->
 
-<!--                </div>-->
-<!---->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
 
 <!--    <main id="main-content">-->
 <!--        --><?php

@@ -97,9 +97,10 @@ get_header();
                         <div id="strategicPartners" class="accordion-collapse collapse show" aria-labelledby="strategicPartners" data-parent="#partnersAccordion">
                             <div class="accordion_item_body">
                                 <ul class="partner_logo">
-                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/safaricom.png" alt=""></li>
-                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/mpesa.png" alt=""></li>
-                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/aliexpress.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/safaricom.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/microsoft.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/aliexpress.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/shortlist.png" alt=""></li>
                                 </ul>
                             </div>
                         </div>
@@ -111,7 +112,11 @@ get_header();
                         </h4>
                         <div id="impactInvestors" class="accordion-collapse collapse" aria-labelledby="impactInvestors" data-parent="#partnersAccordion">
                             <div class="accordion_item_body">
-                                Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                                <ul class="partner_logo">
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/CFYE.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/mastercard.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/world-bank.svg" alt=""></li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -122,7 +127,12 @@ get_header();
                         </h4>
                         <div id="institutionalInvestors" class="accordion-collapse collapse" aria-labelledby="institutionalInvestors" data-parent="#partnersAccordion">
                             <div class="accordion_item_body">
-                                Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                                <ul class="partner_logo">
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/engenesis.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/frontend-united.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/kua-ventures.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/sony.png" alt=""></li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -144,7 +154,13 @@ get_header();
                         </h4>
                         <div id="paymentGateways" class="accordion-collapse collapse" aria-labelledby="paymentGateways" data-parent="#partnersAccordion">
                             <div class="accordion_item_body">
-                                Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                                <ul class="partner_logo">
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/DTB.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/mpesa.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/flutterwave.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/pesapal.svg" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/spotit.svg" alt=""></li>
+                                </ul>
                             </div>
                         </div>
                     </div>
@@ -155,7 +171,12 @@ get_header();
                         </h4>
                         <div id="logisticFulfilment" class="accordion-collapse collapse" aria-labelledby="logisticFulfilment" data-parent="#partnersAccordion">
                             <div class="accordion_item_body">
-                                Some placeholder content for the first accordion panel. This panel is shown by default, thanks to the <code>.show</code> class.
+                                <ul class="partner_logo">
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/ebee.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/fargo.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/g4s.png" alt=""></li>
+                                    <li><img src="<?php echo get_template_directory_uri(); ?>/images/partners/sga.png" alt=""></li>
+                                </ul>
                             </div>
                         </div>
                     </div>

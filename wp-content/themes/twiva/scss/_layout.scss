@@ -1157,7 +1157,7 @@
 
 .mission_sticker{
   background:url("../images/100+fields-of-expertise.svg") no-repeat right bottom;
-  background-size: cover;
+  background-size: contain;
   position: absolute;
   left: -220px;
   bottom: 0;
@@ -1167,7 +1167,7 @@
 
 .partners_sticker{
   background:url("../images/our-partners.svg") no-repeat right bottom;
-  background-size: cover;
+  background-size: contain;
   position: absolute;
   left: -194px;
   bottom: 0;
@@ -1177,7 +1177,7 @@
 
 .values_sticker{
   background:url("../images/we-are-dophine.svg") no-repeat right bottom;
-  background-size: cover;
+  background-size: contain;
   position: absolute;
   left:-200px;
   bottom:0;
@@ -1187,7 +1187,7 @@
 
 
 
-.about_nav{
+.about_nav, .segments_nav{
   position: fixed;
   top: 130px;
   width: 200px;
@@ -1218,6 +1218,10 @@
   }
 }
 
+.segments_nav{
+  position: absolute;
+}
+
 .about_page{
   .parallax_grid {
     grid-gap: 5rem;
@@ -1238,7 +1242,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top:80px;
+    padding:160px 0 80px;
     .wrap {
       max-width:960px;
     }
@@ -1266,6 +1270,9 @@
 }
 
 .home_page{
+  &_segments{
+    position: relative;
+  }
   &_creators, &_brands{
     min-height:100vh;
     display: flex;
@@ -1284,6 +1291,9 @@
   }
   &_brands{
     background: #fff2eb;
+  }
+  .callout_section_tetris{
+    background-color:#fff2eb;
   }
 }
 
@@ -1409,7 +1419,7 @@
 .partner_logo{
   list-style-type: none;
   display: flex;
-  gap:15px;
+  gap:30px;
   flex-direction: row;
   white-space: nowrap;
   overflow-x: auto;
@@ -1421,7 +1431,7 @@
   li{
     img{
       max-width:160px;
-      height:60px;
+      height:100px;
       object-fit: contain;
       width: 100%;
     }
