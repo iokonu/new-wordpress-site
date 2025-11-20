@@ -24,6 +24,19 @@
         <?php wp_head(); ?>
 	</head>
     <body <?php body_class(); ?>>
+    <script>
+        document.addEventListener('click', function(e){
+            var el = e.target.closest('a[data-has-children]');
+            if (!el) return;
+            e.preventDefault(); // stop page jumping
+            var expanded = el.getAttribute('aria-expanded') === 'true';
+            el.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+
+            // Toggle a class on the li for your CSS to show/hide submenus:
+            var li = el.closest('li');
+            if (li) li.classList.toggle('submenu-open', !expanded);
+        });
+    </script>
 
     <div class="site_frame">
         <div class="site_navigation">
@@ -33,6 +46,7 @@
                 'menu_class'     => 'mobile_menu',
                 'container'      => 'nav',
                 'container_class'=> 'mobile_menu_nav',
+                'walker'         => new Custom_Walker_Nav_Menu()
             ) );
             ?>
         </div>

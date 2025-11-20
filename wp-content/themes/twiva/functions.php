@@ -1,8 +1,6 @@
 <?php
 # add theme support for menus
 add_theme_support('menus');
-// register nav menu
-//register_nav_menu('header-menu', 'Header Menu');
 
 function mytheme_register_menus() {
     register_nav_menus( array(
@@ -431,4 +429,72 @@ add_action( 'admin_post_nopriv_contact_form', 'contact_form');
 add_action( 'admin_post_contact_form', 'contact_form');
 
 
+
+class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
+    // Track children on the element itself
+    function display_element( $element, &$children_elements, $max_depth, $depth = 0, $args, &$output ) {
+        $id_field = $this->db_fields['id'];
+        $element->has_children = ! empty( $children_elements[ $element->$id_field ] );
+        return parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
+    }
+
+    function start_el( &$output, $item, $depth = 0, $args = array(), $id = 0 ) {
+        $indent = ( $depth ) ? str_repeat( "\t", $depth ) : '';
+
+        $classes = empty( $item->classes ) ? array() : (array) $item->classes;
+        $classes[] = 'menu-item-' . $item->ID;
+
+        $class_names = join( ' ', apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args ) );
+        $class_names = $class_names ? ' class="' . esc_attr( $class_names ) . '"' : '';
+
+        $id_attr = apply_filters( 'nav_menu_item_id', 'menu-item-'. $item->ID, $item, $args );
+        $id_attr = $id_attr ? ' id="' . esc_attr( $id_attr ) . '"' : '';
+
+        $output .= $indent . '<li' . $id_attr . $class_names .'>';
+
+        $atts = array();
+        $atts['title']  = ! empty( $item->attr_title ) ? $item->attr_title : '';
+        $atts['target'] = ! empty( $item->target )     ? $item->target     : '';
+        $atts['rel']    = ! empty( $item->xfn )        ? $item->xfn        : '';
+
+        // Use the flag set in display_element()
+        $has_children = ! empty( $item->has_children );
+
+        if ( $has_children ) {
+            // Use '#' so esc_url() doesn't strip it.
+            $atts['href'] = '#';
+            // Accessibility & JS hooks:
+            $atts['role'] = 'button';
+            $atts['aria-haspopup'] = 'true';
+            $atts['aria-expanded'] = 'false';
+            $atts['data-has-children'] = '1';
+        } else {
+            $atts['href'] = ! empty( $item->url ) ? $item->url : '';
+        }
+
+        $atts = apply_filters( 'nav_menu_link_attributes', $atts, $item, $args );
+
+        $attributes = '';
+        foreach ( $atts as $attr => $value ) {
+            if ( '' === $value || is_null( $value ) ) {
+                continue;
+            }
+            // esc_url() is OK now because we used '#' for parents
+            if ( 'href' === $attr ) {
+                $value = esc_url( $value );
+            } else {
+                $value = esc_attr( $value );
+            }
+            $attributes .= ' ' . $attr . '="' . $value . '"';
+        }
+
+        $item_output = $args->before;
+        $item_output .= '<a'. $attributes .'>';
+        $item_output .= $args->link_before . apply_filters( 'the_title', $item->title, $item->ID ) . $args->link_after;
+        $item_output .= '</a>';
+        $item_output .= $args->after;
+
+        $output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
+    }
+}
 

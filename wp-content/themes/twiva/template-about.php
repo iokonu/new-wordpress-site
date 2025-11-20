@@ -22,7 +22,7 @@ get_header();
 
                 <div class="parallax_grid">
                     <div class="parallax_grid_image">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/for-brands.png" alt="">
+                        <img src="<?php echo get_template_directory_uri(); ?>/images/our-story.png" alt="">
                     </div>
                     <div class="parallax_grid_content">
                         <h4 class="parallax_grid_content_title">Welcome to the creator revolution </h4>

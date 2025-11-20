@@ -235,6 +235,14 @@
 			vertical-align:top;
 		}
 	}
+	.submenu-open{
+		.sub-menu{
+			display: block;
+		}
+	}
+	.mobile_menu li:hover>ul.sub-menu {
+		display: block;
+	}
 
 }//max width 960
 
