@@ -1146,6 +1146,7 @@
     width:100%;
     height:216px;
     background:$orange url("../images/footer-pattern.svg") repeat-x left bottom;
+    background-size: contain;
   }
   &_cta{
     gap: 40px;

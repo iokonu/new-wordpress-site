@@ -154,11 +154,9 @@ get_header();
                         </div>
                         <div class="parallax_grid_content">
                             <h4 class="parallax_grid_content_title">Skip the chaos. Control the outcome.</h4>
-                            <div class="parallax_grid_content_wysiwyg">
-                                <p>
-                                    Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data.
-                                </p>
-                            </div>
+                            <p class="parallax_grid_content_excerpt">
+                                Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data.
+                            </p>
                             <a href="" class="inline_link">Learn More</a>
                         </div>
                     </div>

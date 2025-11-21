@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Get Involved
- * @package GemOutfittersLtd
+ * @package Twiva
  */
 
 get_header();

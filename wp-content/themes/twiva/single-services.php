@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Single Services
- * @package PsychosocialIntervention
+ * @package Twiva
  */
 
 get_header();

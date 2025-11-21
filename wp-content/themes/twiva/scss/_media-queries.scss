@@ -148,9 +148,9 @@
 	.header {
 		//background:orange;
 	}
-	.header{
-		background:#290024;
-	}
+	//.header{
+	//	background:#290024;
+	//}
 	.header_middle{
 		display: none;
 	}
@@ -188,10 +188,12 @@
 	}
 	.about_page{
 		.parallax_grid {
-			grid-gap: 3rem;
-			grid-template-columns: 1fr 1fr;
 			align-items: flex-start;
 		}
+	}
+	.parallax_grid {
+		grid-gap: 3rem;
+		grid-template-columns: 1fr 1fr;
 	}
 	.callout_section{
 		.section_title {
@@ -242,6 +244,43 @@
 	}
 	.mobile_menu li:hover>ul.sub-menu {
 		display: block;
+	}
+
+	.parallax_twiva_commerce, .parallax_twiva_commerce, .parallax_twiva_influence, .parallax_twiva_pay, .parallax_twiva_academy {
+		min-height:auto;
+		padding: 60px 0;
+	}
+
+	.parallax_twiva_influence, .parallax_twiva_academy{
+		.parallax_grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	.about_nav{
+		display: block;
+		text-align: center;
+		li{
+			display:inline-block;
+			*display:inline;
+			zoom:1;
+			vertical-align:top;
+		}
+	}
+	.segments_nav {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		background: #ffe3d2;
+		left: 0;
+		position: relative !important;
+		top:0 !important;
+	}
+	.home_page_segments {
+		background: #ffe3d2;
+	}
+
+	.callout_section_tetris {
+		height: 111px;
 	}
 
 }//max width 960
@@ -319,16 +358,37 @@
 		font-size: 1.7em;
 	}
 
-	.about_page{
-		.parallax_grid {
-			display: block;
+	//.about_page{
+	//	.parallax_grid {
+	//		display: block;
+	//	}
+	//	.parallax_grid_content {
+	//		max-width:none;
+	//	}
+	//	.parallax_grid_image{
+	//		margin-bottom:30px;
+	//	}
+	//}
+	.parallax_grid {
+		display: block;
+	}
+	.parallax_grid_content {
+		max-width:none;
+	}
+	.parallax_grid_image{
+		margin-bottom:30px;
+		text-align: center;
+	}
+	.home_page{
+		 .parallax_grid_image img{
+			 max-height: none;
+			 object-fit: contain;
+			 max-width: 400px;
 		}
-		.parallax_grid_content {
-			max-width:none;
-		}
-		.parallax_grid_image{
-			margin-bottom:30px;
-		}
+	}
+	.parallax_grid_content_logo img {
+		max-width: 100px;
+		width: 100%;
 	}
 	.about_nav{
 		white-space: nowrap;
@@ -369,6 +429,16 @@
 				height: 50px;
 			}
 		}
+	}
+
+	.parallax_twiva_commerce, .parallax_twiva_commerce, .parallax_twiva_influence, .parallax_twiva_pay, .parallax_twiva_academy {
+		padding: 40px 0;
+	}
+	.home_page_creators, .home_page_brands {
+		padding:40px 0;
+	}
+	.callout_section_tetris {
+		height: 70px;
 	}
 
 }//max width 768
@@ -475,6 +545,18 @@
 	}
 	.about_page_story{
 		padding-top:150px;
+	}
+
+	.home_page .parallax_grid_image img {
+		max-width: 260px;
+	}
+
+	.callout_section_cta {
+		gap: 0;
+		justify-content: space-around;
+	}
+	.primary_cta{
+		min-width: 0;
 	}
 
 
