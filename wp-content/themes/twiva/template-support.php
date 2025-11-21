@@ -421,6 +421,8 @@ get_header();
 
     </section>
 
+    <div class="callout_section_tetris"></div>
+
 <!--<section class="section contact_page">-->
 <!--    <div class="wrap">-->
 <!--        <div class="contact_grid">-->

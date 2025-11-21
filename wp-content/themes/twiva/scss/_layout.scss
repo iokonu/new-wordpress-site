@@ -489,7 +489,7 @@
 .hero_banner{
   position: relative;
   opacity: 0;
-  background:#FFF1FD;
+  background-color: #w;
   visibility: hidden;
   transition: opacity 1s ease;
   -webkit-transition: opacity 1s ease;
@@ -517,6 +517,7 @@
   }
    &_item{
      @extend .full_bg;
+     background-color: #F1D0DE;
      padding:150px 0 200px;
      display: flex;
      height:100vh !important;
@@ -612,7 +613,7 @@
 
 
 .section{
-  padding:120px 0;
+  padding:100px 0;
   &.hm_parallax{
     position: relative;
     figure {
@@ -1145,7 +1146,7 @@
   &_tetris{
     width:100%;
     height:216px;
-    background:$orange url("../images/footer-pattern.svg") repeat-x left bottom;
+    background:url("../images/footer-pattern.svg") repeat-x left bottom;
     background-size: contain;
   }
   &_cta{
@@ -1375,6 +1376,7 @@
       font-weight: normal;
       font-size: 1.7em;
       padding:20px;
+      padding-right: 80px;
       text-align: left;
       color:$pink;
       cursor: pointer;
@@ -1442,7 +1444,7 @@
 .inner_page_hero_banner{
   position: relative;
   @extend .full_bg;
-  background:#F1D0DE;
+  background-color: #F1D0DE;
   display: flex;
   height:80vh;
   padding:80px 0;
@@ -1489,8 +1491,10 @@
   }
 }
 
+
 .support_contacts{
   position: relative;
+  background:$white;
   &:after{
     content:"";
     position: absolute;
@@ -1504,9 +1508,6 @@
     display: grid;
     grid-template-columns:2fr 1fr;
     grid-gap:10rem;
-    &_form, &_content{
-
-    }
     &_content{
       position: relative;
       z-index:1;
@@ -1522,13 +1523,27 @@
         }
       }
     }
+    .primary_cta{
+      border: #f844ce solid 3px;
+      background: transparent;
+      color: #f844ce;
+      &:hover{
+        border-color:#290024;
+        color:#290024;
+        text-decoration: none;
+        &:before {
+          transform: translateX(0);
+        }
+      }
+    }
   }
 }
 .contact_heading{
   font-family:$fontMedium;
   font-weight: normal;
   font-size:3em;
-  margin-bottom:20px;
+  line-height: 1;
+  margin-bottom:30px;
 }
 
 .form_group {
@@ -1714,7 +1729,6 @@
 }
 
 .support_faqs{
-  background:#FFF1FD;
   &_header{
     display: flex;
     align-items: center;

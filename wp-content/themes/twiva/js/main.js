@@ -64,7 +64,6 @@ $(window).on('scroll', function () {
     var headerOffset = 80;
 
     $('.about_nav a, .segments_nav a').each(function () {
-
         var linkEl = $(this);
         var targetId = linkEl.attr('href');
         var targetEl = $(targetId);
@@ -72,12 +71,10 @@ $(window).on('scroll', function () {
         if (targetEl.length) {
             var sectionTop    = targetEl.offset().top - headerOffset;
             var sectionHeight = targetEl.outerHeight();
-
             var halfwayPoint = sectionTop + (sectionHeight / 2);
 
             if (scrollPos + windowHeight / 2 >= halfwayPoint &&
                 scrollPos < sectionTop + sectionHeight) {
-
                 $('.about_nav a, .segments_nav a').removeClass('active');
                 linkEl.addClass('active');
             }
@@ -87,32 +84,31 @@ $(window).on('scroll', function () {
     var $nav = $(".about_nav, .segments_nav");
     var $parent = $(".about_sections, .home_page_segments");
 
-    var navHeight = $nav.outerHeight();
-    var parentTop = $parent.offset().top;
-    var parentHeight = $parent.outerHeight();
-    var scrollTop = $(window).scrollTop();
+    // Check if both nav and parent exist before proceeding
+    if ($nav.length && $parent.length) {
+        var navHeight = $nav.outerHeight();
+        var parentTop = $parent.offset().top;
+        var parentHeight = $parent.outerHeight();
+        var scrollTop = $(window).scrollTop();
 
-    var stopPoint = parentTop + parentHeight - navHeight - 130; // adjust 20 if needed
+        var stopPoint = parentTop + parentHeight - navHeight - 130;
 
-    // Stick while inside parent
-    if (scrollTop > parentTop - 80 && scrollTop < stopPoint) {
-        $nav.css({
-            position: "fixed",
-            top: "130px",
-        });
+        if (scrollTop > parentTop - 80 && scrollTop < stopPoint) {
+            $nav.css({
+                position: "fixed",
+                top: "130px",
+            });
+        }
+        else if (scrollTop >= stopPoint) {
+            $nav.css({
+                position: "absolute",
+            });
+        }
+        else {
+            $nav.css({
+                position: "absolute",
+            });
+        }
     }
-    // When reaching parent's bottom
-    else if (scrollTop >= stopPoint) {
-        $nav.css({
-            position: "absolute",
-        });
-    }
-    // Before entering sticky zone
-    else {
-        $nav.css({
-            position: "absolute",
-        });
-    }
-
 });
 
