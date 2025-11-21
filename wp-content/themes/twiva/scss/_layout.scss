@@ -1830,3 +1830,220 @@
     border: 0;
   }
 }
+
+.blog_hero_banner{
+  @extend .full_bg;
+  background-color:$pink;
+  padding:150px 0;
+  display: flex;
+  height:80vh !important;
+  color:$white;
+  position: relative;
+  &:before{
+    content:"";
+    position: absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(56, 8, 29, 0.7);
+  }
+  &_title{
+    text-align: center;
+    font-family:$fontHeavy;
+    font-weight: normal;
+    font-size:3.375em;
+    line-height: 1.1;
+    max-width:80%;
+    margin:0 auto;
+  }
+  &_excerpt{
+    text-align: center;
+    margin-top: auto;
+    p{
+      font-family:$fontSemiBold;
+      font-size:1.375em;
+      line-height: 1.2;
+      margin-bottom:30px;
+    }
+  }
+  .wrap{
+    flex-direction: column;
+    display: flex;
+    height: 100%;
+    position: relative;
+    z-index:2;
+  }
+  &:after{
+    content:'';
+    position: absolute;
+    left:0;
+    bottom:-1px;
+    width:100%;
+    height:320px;
+    background:url("../images/blogs-tetris.svg") no-repeat center bottom;
+    background-size: cover;
+  }
+}
+
+.page-blogs{
+  background:$orange;
+}
+
+.blogs{
+  list-style-type: none;
+  display: grid;
+  grid-template-columns:repeat(3, 1fr);
+  grid-gap:60px;
+  &_item{
+    &_link{
+      height:100%;
+      @include animation;
+      background:#FFF9F5;
+      box-shadow: 12px 12px 24px 0 rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      &:hover{
+        text-decoration: none;
+        color:$textColor;
+        .blogs_item_content_title{
+          color:$pink;
+        }
+        .blogs_item_content_cta{
+          background:$pink;
+          &_svg{
+            fill:$white;
+          }
+        }
+      }
+    }
+    &_image{
+      img{
+        width:100%;
+        height:250px;
+        object-fit: cover;
+      }
+    }
+    &_content{
+      display: block;
+      padding:20px;
+      &_title{
+        font-family:$fontBold;
+        font-weight: normal;
+        color:#38081D;
+        font-size:1.1em;
+        margin-bottom:20px;
+      }
+      p{
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+      }
+      &_cta{
+        float: right;
+        width:38px;
+        height:38px;
+        display: flex;
+        align-items:center;
+        justify-content: center;
+        @include border-radius(12px);
+        border:1px solid $pink;
+        &_svg{
+          width:22px;
+          height:22px;
+          fill:$pink;
+          @include animation;
+        }
+      }
+    }
+    &_footer{
+      display: flex;
+      padding:20px;
+      padding-top:0;
+      margin-top: auto;
+      justify-content: flex-end;
+    }
+  }
+}
+
+.featured_blogs{
+  margin-bottom:60px;
+  .section_title{
+    text-align: left;
+    max-width:none;
+    margin-bottom:30px;
+    font-size:30px;
+  }
+  .blogs{
+    display: grid;
+    grid-template-columns:50% 1fr;
+    grid-template-rows: repeat(3, auto);
+    gap: 20px;
+    li{
+      .blogs_item_content{
+        p{
+          display: none;
+        }
+      }
+      &:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        height: 100%;
+        .blogs_item_image{
+          img {
+            height:414px;
+          }
+        }
+        .blogs_item_content{
+          &_title{
+            font-size:1.625em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+          }
+        }
+      }
+      &:nth-child(2), &:nth-child(3), &:nth-child(4) {
+        grid-column: 2;
+        height: 200px;
+        .blogs_item_link{
+          flex-direction: row;
+        }
+        .blogs_item_content{
+          padding-right: 0;
+          &_title{
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+          }
+        }
+        .blogs_item_image{
+          img {
+            width: 220px;
+            height: 200px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.uncategorized_blogs{
+  .styled_select{
+    width:180px;
+    margin-bottom: 40px;
+    select{
+      font-family:$fontSemiBold;
+      font-size:15px;
+    }
+  }
+}
+
+.load-more-wrapper{
+  display: flex;
+  justify-content: center;
+  padding:60px 0;
+}
