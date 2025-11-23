@@ -1,12 +1,12 @@
-$(document).ready(function() {
-    $(".menu_toggle").click(function() {
+$(document).ready(function () {
+    $(".menu_toggle").click(function () {
         $("body").toggleClass("nav_open")
-    }); $(".menu_overlay, .close_menu_btn").click(function() {
+    }); $(".menu_overlay, .close_menu_btn").click(function () {
         $("body").removeClass("nav_open")
     });
     // Mobile menu toggle
 
-    $('.accordion_toggle').on('click', function() {
+    $('.accordion_toggle').on('click', function () {
         const $content = $(this).next('.footer_acc_content');
         const isActive = $content.hasClass('active');
         $('.footer_acc_content').removeClass('active');
@@ -33,7 +33,7 @@ $(document).ready(function() {
 
     $('.about_nav a, .segments_nav a').on('click', function (e) {
         e.preventDefault();
-        var linkEl   = $(this);
+        var linkEl = $(this);
         var targetId = linkEl.attr('href');
         var targetEl = $(targetId);
         $('.about_nav a, .segments_nav a').removeClass('active');
@@ -69,7 +69,7 @@ $(window).on('scroll', function () {
         var targetEl = $(targetId);
 
         if (targetEl.length) {
-            var sectionTop    = targetEl.offset().top - headerOffset;
+            var sectionTop = targetEl.offset().top - headerOffset;
             var sectionHeight = targetEl.outerHeight();
             var halfwayPoint = sectionTop + (sectionHeight / 2);
 
@@ -110,5 +110,6 @@ $(window).on('scroll', function () {
             });
         }
     }
+
 });
 
