@@ -55,6 +55,14 @@ $(document).ready(function () {
         slidesToShow: 1,
     });
 
+    $(".testimonial_slider").slick({
+        slidesToShow: 6,
+        dots: false,
+        arrows: true,
+        autoplay: true,
+        autoplaySpeed: 3000,
+    });
+
 
 });
 
