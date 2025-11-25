@@ -44,6 +44,22 @@
 	.blogs {
 		grid-gap: 40px;
 	}
+	.testimonials{
+		.slick-next {
+			right:60px;
+		}
+		.slick-prev {
+			left: 60px;
+		}
+	}
+	.for_creator_learn, .for_creator_earn, .for_creator_grow{
+		.wrap{
+			max-width: 920px;
+		}
+	}
+	.article_hero_banner {
+		height: 65vh;
+	}
 }//Max width 1600
 
 
@@ -82,6 +98,23 @@
 	.featured_blogs .blogs li:nth-child(2) .blogs_item_image img, .featured_blogs .blogs li:nth-child(3) .blogs_item_image img, .featured_blogs .blogs li:nth-child(4) .blogs_item_image img {
 		width: 200px;
 		height: 180px;
+	}
+	.testimonials{
+		.slick-next {
+			right:2rem;
+		}
+		.slick-prev {
+			left:2rem;
+		}
+		.slick-prev, .slick-next{
+			width: 60px;
+			height: 60px;
+		}
+	}
+	.for_creator{
+		.callout_section:after{
+			height: 164px;
+		}
 	}
 }//Max width 1280
 
@@ -161,6 +194,21 @@
 	.blogs_item_image img {
 		height: 220px;
 	}
+	.letter_sticker{
+		left:0;
+	}
+	.for_creator_earn{
+		.letter_sticker {
+			left: 0;
+			width: 280px;
+		}
+	}
+	.article_hero_banner {
+		height: 55vh;
+	}
+	.single_page {
+		padding: 40px 0;
+	}
 }//Max width 1280
 
 
@@ -227,6 +275,23 @@
 
 	.blog_hero_banner:after {
 		height: 220px;
+	}
+
+	.testimonials{
+		.slick-next {
+			right:1.5rem;
+		}
+		.slick-prev {
+			left:1.5rem;
+		}
+	}
+
+	.for_creator .callout_section:after {
+		height: 124px;
+	}
+
+	.article_hero_banner {
+		height: 50vh;
 	}
 
 }//Max width 1100
@@ -414,6 +479,69 @@
 	}
 	.featured_blogs .blogs li:nth-child(2) .blogs_item_image img, .featured_blogs .blogs li:nth-child(3) .blogs_item_image img, .featured_blogs .blogs li:nth-child(4) .blogs_item_image img {
 		width: 170px;
+	}
+
+	.testimonial_slider{
+		.slick-track {
+			padding:60px 0 100px!important;
+		}
+		.slick-dots{
+			bottom: 30px;
+		}
+	}
+
+	.for_creator{
+		.home_page_segments, .segments_nav {
+			background: #e8d7f8;
+		}
+	}
+	.letter_sticker{
+		display: none;
+	}
+	.testimonials {
+		padding: 60px 0 0;
+		.section_title {
+			margin-bottom: 30px;
+		}
+	}
+	.for_creator{
+		.callout_section:after {
+			height: 118px;
+		}
+	}
+	.for_creator_learn, .for_creator_earn, .for_creator_grow {
+		padding: 60px 0;
+		min-height: 0;
+	}
+
+	.wysiwyg{
+		.wp-block-quote{
+			font-size: 2em;
+			padding: 40px;
+			&:before{
+				width: 42px;
+				height: 42px;
+				background-size: 34px;
+			}
+		}
+		h1{
+			font-size: 3em;
+		}
+		h2 {
+			font-size: 2.4em;
+		}
+		h3{
+			font-size:1.8em;
+		}
+		h4{
+			font-size:1.2em;
+		}
+		h5{
+			font-size:1em;
+		}
+		h6{
+			font-size:0.9em;
+		}
 	}
 
 }//max width 960
@@ -651,6 +779,38 @@
 		}
 	}
 
+	.for_creator{
+		.callout_section {
+			padding: 90px 0 50px;
+		}
+		.callout_section:after {
+			height: 88px;
+		}
+	}
+
+	.for_creator_learn, .for_creator_earn, .for_creator_grow {
+		padding: 40px 0;
+	}
+
+	.article_hero_banner {
+		height: 420px;
+	}
+
+	.wysiwyg{
+		.wp-block-quote {
+			font-size: 1.4em;
+			padding: 0;
+			padding-left: 50px;
+			margin-bottom:30px;
+			p, >*{
+				text-align: left;
+			}
+			&:before{
+				top: 0;
+			}
+		}
+	}
+
 }//max width 768
 
 
@@ -831,6 +991,63 @@
 		display: -webkit-box;
 	}
 
+	.testimonial_slider_card{
+		transform: rotate(0deg) !important;
+	}
+
+	.testimonial_slider{
+		.slick-track {
+			padding: 0 0 70px !important;
+		}
+		.slick-dots li button{
+			width:9px;
+			height:9px;
+		}
+		&_card{
+			padding:1em;
+			padding-top: 60px;
+			&:before{
+				top: 1rem;
+				left: 1rem;
+				width: 34px;
+				height: 27px;
+			}
+		}
+	}
+
+	.for_creator{
+		.callout_section:after {
+			height: 58px;
+		}
+		.callout_section {
+			padding: 70px 0 20px;
+			.section_excerpt {
+				max-width: none;
+				margin-bottom: 30px;
+			}
+		}
+
+	}
+
+	.article_hero_banner {
+		height: 300px;
+	}
+	.wysiwyg{
+		:where(.is-layout-flex) {
+			gap: 8px;
+		}
+		.wp-block-quote{
+			font-size: 1.2em;
+			padding-left: 40px;
+			&:before {
+				width: 30px;
+				height: 30px;
+				background-size: 30px;
+			}
+		}
+	}
+
+
 }//max 500px
 
 
@@ -871,6 +1088,9 @@
 			height: 200px;
 			margin-top: -100px;
 		}
+	}
+	.article_hero_banner {
+		height: 240px;
 	}
 }//max 330px
 

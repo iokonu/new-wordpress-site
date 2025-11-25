@@ -10,7 +10,7 @@ get_header();
 
 <section class="single_page">
     <div class="wrap">
-        <h2 class="section_title"><?php echo apply_filters('the_content', $post->post_title);?></h2>
+        <h2 class="section_title"><?php echo the_title()?></h2>
         <div class="wysiwyg">
             <?php echo apply_filters('the_content', $post->post_content);?>
         </div>

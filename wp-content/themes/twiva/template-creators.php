@@ -96,82 +96,80 @@ get_header();
                 </div>
             </div>
         </div>
-        <section class="section">
+        <section class="testimonials">
             <div class="wrap">
                 <h2 class="section_title">Real Stories, Real Success.</h2>
                 <h3 class="section_subtitle">Don't just take our word for it. Meet the creators building thriving careers and shaping Africa's digital economy with Twiva.</h3>
             </div>
+            <div class="testimonial_slider">
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Maurice Obuya</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Esther Kangethe</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Michael Oduor</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Dickson Murage</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Maurice Obuya</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Esther Kangethe</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Michael Oduor</div>
+                </div>
+                <div class="testimonial_slider_card">
+                    <p>
+                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                    </p>
+                    <div class="testimonial_slider_card_name">Dickson Murage</div>
+                </div>
+            </div>
         </section>
-        <div class="testimonial_slider">
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Maurice Obuya</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Esther Kangethe</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Michael Oduor</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Dickson Murage</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Maurice Obuya</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Esther Kangethe</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Michael Oduor</div>
-            </div>
-            <div class="testimonial_slider_card">
-                <p>
-                    My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                </p>
-                <div class="testimonial_slider_card_name">Dickson Murage</div>
-            </div>
-        </div>
-        <section class="section">
+        <section class="callout_section">
             <div class="wrap">
-                <div class="callout_section">
-                    <h3 class="section_title">Ready To Turn Your Creativity Into Your Career?</h3>
-                    <p class="section_excerpt">You're not just signing up for a platform—you're joining a movement. Become part of Africa's most powerful creator ecosystem.</p>
-                    <div class="callout_section_cta">
-                        <a href="" class="primary_cta"><span>Join the Community</span></a>
-                    </div>
+                <h3 class="section_title">Ready To Turn Your Creativity Into Your Career?</h3>
+                <p class="section_excerpt">You're not just signing up for a platform—you're joining a movement. Become part of Africa's most powerful creator ecosystem.</p>
+                <div class="callout_section_cta">
+                    <a href="" class="primary_cta"><span>Join the Community</span></a>
                 </div>
             </div>
         </section>
