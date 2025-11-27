@@ -4,6 +4,46 @@
 **/
 
 ?>
+<div class="modal fade" id="bookDemoModal" tabindex="-1" data-keyboard="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="exampleModalLabel">Book a Demo</h3>
+                <p>Our team will walk you through the product and show you how it can help you achieve your goals</p>
+                <button type="button" class="close_modal" data-dismiss="modal" aria-label="Close">
+                    &times;
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form_grid">
+                    <div class="form_grid_col">
+                        <div class="form_group">
+                            <input type="text" placeholder="First Name">
+                        </div>
+                    </div>
+                    <div class="form_grid_col">
+                        <div class="form_group">
+                            <input type="text" placeholder="Last Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="form_group">
+                    <input type="text" placeholder="Company Name">
+                </div>
+                <div class="form_group">
+                    <input type="email" placeholder="Email Address">
+                </div>
+                <div class="form_group">
+                    <input type="tel" placeholder="Phone Number">
+                </div>
+                <div class="form_group mgBtZr">
+                    <input type="submit" value="Book a Demo">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
       <footer class="footer">
           <div class="footer_upper">
               <div class="wrap">

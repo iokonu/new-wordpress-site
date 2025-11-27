@@ -24,19 +24,6 @@ get_header();
                 <form action="">
                     <div class="form_grid">
                         <div class="form_grid_col">
-                           <div class="form_group">
-                               <label for="purpose" class="form_group_label">Purpose of Reaching Out</label>
-                               <div class="styled_select">
-                                   <select name="" id="purpose">
-                                       <option value="">Book A Demo</option>
-                                       <option value="">Lorem Ipsum</option>
-                                   </select>
-                               </div>
-                           </div>
-                        </div>
-                    </div>
-                    <div class="form_grid">
-                        <div class="form_grid_col">
                             <div class="form_group">
                                 <label for="name" class="form_group_label">Name<span>*</span></label>
                                 <input id="name" type="text" placeholder="Your Name">
