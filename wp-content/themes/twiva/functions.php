@@ -400,10 +400,10 @@ add_action( 'init', 'cptui_register_my_cpts_site_config' );
 
 //Contact Us Lead Form
 function contact_form(){
-    $name = $_POST['name'] ?$_POST['name'] :"";
-    $email = $_POST['email'] ?$_POST['email'] :"";
-    $phone = $_POST['phone_number'] ?$_POST['phone_number'] :"";
-    $message = $_POST['message'] ?$_POST['message'] :"";
+    $name = $_POST['name'] ? $_POST['name'] : "";
+    $email = $_POST['email'] ? $_POST['email'] : "";
+    $phone = $_POST['phone_number'] ? $_POST['phone_number'] : "";
+    $message = $_POST['message'] ? $_POST['message'] : "";
 
     //create the post
     $my_post = array(
@@ -412,21 +412,47 @@ function contact_form(){
         'post_type' => 'leads',
     );
     $post_id = wp_insert_post($my_post);
-    if($post_id) {
 
+    if($post_id) {
         //update with lead values
+        add_post_meta($post_id, 'name', $name);
         add_post_meta($post_id, 'email', $email);
         add_post_meta($post_id, 'phone_number', $phone);
         add_post_meta($post_id, 'message', $message);
 
+        // Send email notification
+        $to = 'leisonkennedy@gmail.com';
+        $subject = 'New Contact Form Submission from ' . $name;
+
+        // Email body
+        $body = "You have received a new contact form submission:\n\n";
+        $body .= "Name: " . $name . "\n";
+        $body .= "Email: " . $email . "\n";
+        $body .= "Phone: " . $phone . "\n";
+        $body .= "Message:\n" . $message . "\n\n";
+        $body .= "Lead ID: " . $post_id . "\n";
+        $body .= "View in admin: " . admin_url('post.php?post=' . $post_id . '&action=edit');
+
+        // Email headers
+        $headers = array(
+            'Content-Type: text/plain; charset=UTF-8',
+            'From: ' . get_bloginfo('name') . ' <noreply@' . parse_url(site_url(), PHP_URL_HOST) . '>',
+            'Reply-To: ' . $name . ' <' . $email . '>'
+        );
+
+        // Send the email
+        wp_mail($to, $subject, $body, $headers);
+
         //redirect
-        wp_redirect(site_url('contact-us?success=1'));
-    }else{
-        wp_redirect(site_url('contact-us?error=1'));
+        wp_redirect(site_url('support?success=1'));
+        exit;
+    } else {
+        wp_redirect(site_url('support?error=1'));
+        exit;
     }
 }
-add_action( 'admin_post_nopriv_contact_form', 'contact_form');
-add_action( 'admin_post_contact_form', 'contact_form');
+add_action('admin_post_nopriv_contact_form', 'contact_form');
+add_action('admin_post_contact_form', 'contact_form');
 
 
 

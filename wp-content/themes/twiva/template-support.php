@@ -21,27 +21,61 @@ get_header();
         <div class="support_contacts_grid">
             <div class="support_contacts_grid_form">
                 <h3 class="contact_heading">Send Us A Message</h3>
-                <form action="">
+                <?php if ($_GET['success']) { ?>
+                    <div class="success_message <?php if ($_GET['success']) { echo "form_submitted"; } ?>">
+                        <div>
+                            <img src="<?php echo get_template_directory_uri(); ?>/images/highfive.gif" alt="High Five Emoji">
+                            <p>
+                                Thank you for your message. <br>
+                                One of our representative will get back to you shortly.
+                            </p>
+                        </div>
+                    </div>
+                <?php } ?>
+
+                <form action="<?php echo esc_url( admin_url('admin-post.php') ); ?>" method="post" id="contactForm" novalidate>
+                    <?php if ($_GET['error']) { ?>
+                        <div class="notification error">
+                            Your details could not be sent. Please try again!
+                        </div>
+                    <?php } ?>
                     <div class="form_grid">
                         <div class="form_grid_col">
                             <div class="form_group">
                                 <label for="name" class="form_group_label">Name<span>*</span></label>
-                                <input id="name" type="text" placeholder="Your Name">
+                                <input type="text" name="name" id="name" placeholder="Enter your name" aria-label="Enter your name">
                             </div>
                         </div>
                         <div class="form_grid_col">
                             <div class="form_group">
                                 <label for="email" class="form_group_label">Email<span>*</span></label>
-                                <input id="email" type="email" placeholder="Your Email">
+                                <input type="email" name="email" id="email" placeholder="Enter email address" aria-label="Enter email address">
                             </div>
                         </div>
                     </div>
+
+                    <div class="form_group">
+                        <label for="phone_number" class="form_group_label">Phone Number<span>*</span></label>
+                        <input type="tel" name="phone_number" id="phone_number" placeholder="Enter phone number" aria-label="Enter phone number">
+                    </div>
+
                     <div class="form_group">
                         <label for="message" class="form_group_label">Message<span>*</span></label>
-                        <textarea id="message" placeholder="Your Message..."></textarea>
+                        <textarea name="message" id="message" placeholder="Enter your message" aria-label="Enter your message"></textarea>
                     </div>
+
                     <div class="form_group">
-                        <input type="submit" value="Submit">
+                        <div class="g-recaptcha"
+                             data-sitekey="6Led-zwqAAAAAJvhQ9caHzq5ifE_w1IhHmxQSXNr"
+                             data-callback="onSubmit"
+                             data-size="invisible"
+                        ></div>
+                    </div>
+
+                    <input type="hidden" name="action" value="contact_form">
+
+                    <div class="form_group">
+                        <input type="submit" value="Send message">
                     </div>
                 </form>
             </div>
@@ -420,52 +454,10 @@ get_header();
 <!--            </div>-->
 <!--            <div class="contact_form">-->
 <!--                <h2>Leave us a message</h2>-->
-<!--                --><?php //if ($_GET['success']) { ?>
-<!--                    <div class="success_message --><?php //if ($_GET['success']) { echo "form_submitted"; } ?><!--">-->
-<!--                        <div>-->
-<!--                            <img src="--><?php //echo get_template_directory_uri(); ?><!--/images/highfive.gif" alt="High Five Emoji">-->
-<!--                            <p>-->
-<!--                                Thank you for your message. <br>-->
-<!--                                One of our representative will get back to you shortly.-->
-<!--                            </p>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                --><?php //} ?>
-<!--                --><?php //if ($_GET['error']) { ?>
-<!--                    <div class="notification error">-->
-<!--                        Your details could not be sent. Please try again!-->
-<!--                    </div>-->
-<!--                --><?php //} ?>
+
 <!---->
 <!---->
-<!--                <form action="--><?php //echo esc_url( admin_url('admin-post.php') ); ?><!--" method="post" id="contactForm">-->
-<!--                    <div class="form_group">-->
-<!--                        <input type="text" name="name" id="name" placeholder="Enter your name" aria-label="Enter your name" required>-->
-<!--                    </div>-->
-<!--                    <div class="form_group">-->
-<!--                        <input type="email" name="email" id="email" placeholder="Enter email address" aria-label="Enter email address" required>-->
-<!--                    </div>-->
-<!--                    <div class="form_group">-->
-<!--                        <input type="tel" name="phone_number" id="phone_number" placeholder="Enter phone number" aria-label="Enter phone number" required>-->
-<!--                    </div>-->
-<!--                    <div class="form_group">-->
-<!--                        <textarea name="message" id="message" placeholder="Enter your message" aria-label="Enter your message" required></textarea>-->
-<!--                    </div>-->
-<!---->
-<!--                    <div class="form_group">-->
-<!--                        <div class="g-recaptcha"-->
-<!--                             data-sitekey="6Led-zwqAAAAAJvhQ9caHzq5ifE_w1IhHmxQSXNr"-->
-<!--                             data-callback="onSubmit"-->
-<!--                             data-size="invisible"-->
-<!--                        ></div>-->
-<!--                    </div>-->
-<!---->
-<!--                    <input type="hidden" name="action" value="contact_form">-->
-<!---->
-<!--                    <div class="form_group">-->
-<!--                        <input type="submit" value="Send message">-->
-<!--                    </div>-->
-<!--                </form>-->
+
 <!--            </div>-->
 <!--        </div>-->
 <!--    </div>-->

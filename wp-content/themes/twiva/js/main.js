@@ -103,6 +103,38 @@ $(document).ready(function () {
         ]
     });
 
+    // Contact Form Validation
+    $.validator.addMethod("phoneUS", function(phone_number, element) {
+        phone_number = phone_number.replace(/\s+/g, "");
+        return this.optional(element) || phone_number.length > 9 &&
+            phone_number.match(/^[\d\+\-\(\)\s]+$/);
+    }, "Please enter a valid phone number");
+
+    $("#contactForm").validate({
+        rules: {
+            name: { required: true, minlength: 2 },
+            email: { required: true, email: true },
+            phone_number: { required: true, phoneUS: true },
+            message: { required: true, minlength: 10 }
+        },
+        messages: {
+            name: { required: "Please enter your name", minlength: "Name must be at least 2 characters" },
+            email: { required: "Please enter your email", email: "Please enter a valid email" },
+            phone_number: { required: "Please enter your phone number" },
+            message: { required: "Please enter your message", minlength: "Message must be at least 10 characters" }
+        },
+        errorElement: "span",
+        errorClass: "error_message",
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        },
+        highlight: function(element) {
+            $(element).addClass("error_field");
+        },
+        unhighlight: function(element) {
+            $(element).removeClass("error_field");
+        }
+    });
 
 });
 
