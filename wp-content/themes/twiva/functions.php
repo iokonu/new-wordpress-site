@@ -427,7 +427,7 @@ function contact_form(){
         add_post_meta($post_id, 'message', $message);
 
         // Send email notification
-        $to = 'lorem@gmail.com';
+        $to = 'leisonkennedy@gmail.com';
         $subject = 'New Contact Form Submission from ' . $name;
 
         // Email body
@@ -563,7 +563,7 @@ function book_demo_form(){
         add_post_meta($post_id, 'lead_type', 'Book a Demo');
 
         // Send email notification
-        $to = 'lorem@gmail.com';
+        $to = 'leisonkennedy@gmail.com';
         $subject = 'New Demo Request from ' . $full_name;
 
         // Email body
