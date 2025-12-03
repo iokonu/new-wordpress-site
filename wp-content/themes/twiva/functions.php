@@ -400,10 +400,16 @@ add_action( 'init', 'cptui_register_my_cpts_site_config' );
 
 //Contact Us Lead Form
 function contact_form(){
-    $name = $_POST['name'] ? $_POST['name'] : "";
-    $email = $_POST['email'] ? $_POST['email'] : "";
-    $phone = $_POST['phone_number'] ? $_POST['phone_number'] : "";
-    $message = $_POST['message'] ? $_POST['message'] : "";
+    // Check if POST data exists
+    if (!isset($_POST['name']) || !isset($_POST['email'])) {
+        wp_redirect(add_query_arg('error', '1', wp_get_referer()));
+        exit;
+    }
+
+    $name = sanitize_text_field($_POST['name']);
+    $email = sanitize_email($_POST['email']);
+    $phone = sanitize_text_field($_POST['phone_number']);
+    $message = sanitize_textarea_field($_POST['message']);
 
     //create the post
     $my_post = array(
@@ -413,7 +419,7 @@ function contact_form(){
     );
     $post_id = wp_insert_post($my_post);
 
-    if($post_id) {
+    if($post_id && !is_wp_error($post_id)) {
         //update with lead values
         add_post_meta($post_id, 'name', $name);
         add_post_meta($post_id, 'email', $email);
@@ -421,7 +427,7 @@ function contact_form(){
         add_post_meta($post_id, 'message', $message);
 
         // Send email notification
-        $to = 'leisonkennedy@gmail.com';
+        $to = 'lorem@gmail.com';
         $subject = 'New Contact Form Submission from ' . $name;
 
         // Email body
@@ -444,16 +450,17 @@ function contact_form(){
         wp_mail($to, $subject, $body, $headers);
 
         //redirect
-        wp_redirect(site_url('support?success=1'));
+        $redirect_url = add_query_arg('success', '1', wp_get_referer());
+        wp_redirect($redirect_url);
         exit;
     } else {
-        wp_redirect(site_url('support?error=1'));
+        $redirect_url = add_query_arg('error', '1', wp_get_referer());
+        wp_redirect($redirect_url);
         exit;
     }
 }
 add_action('admin_post_nopriv_contact_form', 'contact_form');
 add_action('admin_post_contact_form', 'contact_form');
-
 
 class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
     // Track children on the element itself
@@ -525,13 +532,21 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
 
 //Book a Demo Lead Form
 function book_demo_form(){
-    $first_name = $_POST['first_name'] ? $_POST['first_name'] : "";
-    $last_name = $_POST['last_name'] ? $_POST['last_name'] : "";
-    $email = $_POST['email'] ? $_POST['email'] : "";
-    $phone = $_POST['phone_number'] ? $_POST['phone_number'] : "";
+    // Check if POST data exists
+    if (!isset($_POST['first_name']) || !isset($_POST['email'])) {
+        wp_redirect(add_query_arg('error', '1', wp_get_referer()));
+        exit;
+    }
 
+    $first_name = sanitize_text_field($_POST['first_name']);
+    $last_name = sanitize_text_field($_POST['last_name']);
+    $email = sanitize_email($_POST['email']);
+    $phone = sanitize_text_field($_POST['phone_number']);
+
+    // Combine first and last name for post title
     $full_name = trim($first_name . ' ' . $last_name);
 
+    //create the post
     $my_post = array(
         'post_title' => $full_name,
         'post_status' => 'publish',
@@ -539,14 +554,19 @@ function book_demo_form(){
     );
     $post_id = wp_insert_post($my_post);
 
-    if($post_id) {
+    if($post_id && !is_wp_error($post_id)) {
+        //update with lead values
         add_post_meta($post_id, 'first_name', $first_name);
         add_post_meta($post_id, 'last_name', $last_name);
         add_post_meta($post_id, 'email', $email);
         add_post_meta($post_id, 'phone_number', $phone);
-        add_post_meta($post_id, 'lead_type', 'Book a Demo'); // To identify the type of lead
-        $to = 'leisonkennedy@gmail.com';
+        add_post_meta($post_id, 'lead_type', 'Book a Demo');
+
+        // Send email notification
+        $to = 'lorem@gmail.com';
         $subject = 'New Demo Request from ' . $full_name;
+
+        // Email body
         $body = "You have received a new demo booking request:\n\n";
         $body .= "First Name: " . $first_name . "\n";
         $body .= "Last Name: " . $last_name . "\n";
@@ -555,17 +575,22 @@ function book_demo_form(){
         $body .= "Lead ID: " . $post_id . "\n";
         $body .= "View in admin: " . admin_url('post.php?post=' . $post_id . '&action=edit');
 
+        // Email headers
         $headers = array(
             'Content-Type: text/plain; charset=UTF-8',
             'From: ' . get_bloginfo('name') . ' <noreply@' . parse_url(site_url(), PHP_URL_HOST) . '>',
             'Reply-To: ' . $full_name . ' <' . $email . '>'
         );
 
+        // Send the email
         wp_mail($to, $subject, $body, $headers);
-        $redirect_url = add_query_arg('success', '1', wp_get_referer());
+
+        // Redirect to current page with success parameter
+        $redirect_url = add_query_arg('book-success', '1', wp_get_referer());
         wp_redirect($redirect_url);
         exit;
     } else {
+        // Redirect to current page with error parameter
         $redirect_url = add_query_arg('error', '1', wp_get_referer());
         wp_redirect($redirect_url);
         exit;

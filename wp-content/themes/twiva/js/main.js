@@ -203,7 +203,7 @@ $(document).ready(function () {
 
     var urlParams = new URLSearchParams(window.location.search);
 
-    if (urlParams.has('success') || urlParams.has('error')) {
+    if (urlParams.has('book-success') || urlParams.has('error')) {
         // Open the modal
         $('#bookDemoModal').modal('show');
 

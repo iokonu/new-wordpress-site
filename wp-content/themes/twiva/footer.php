@@ -15,8 +15,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <?php if ($_GET['success']) { ?>
-                    <div class="success_message <?php if ($_GET['success']) { echo "form_submitted"; } ?>">
+                <?php if ($_GET['book-success']) { ?>
+                    <div class="success_message <?php if ($_GET['book-success']) { echo "form_submitted"; } ?>">
                         <div>
                             <img src="<?php echo get_template_directory_uri(); ?>/images/highfive.gif" alt="High Five Emoji">
                             <p>
