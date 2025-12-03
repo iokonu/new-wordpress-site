@@ -100,23 +100,7 @@ get_header();
 
     <section class="section support_faqs">
         <div class="wrap">
-            <div class="support_faqs_header">
-                <h3 class="section_title">FAQs</h3>
-                <div class="support_faqs_header_col">
-                    <label for="" class="form_group_label">Select Subject</label>
-                    <div class="styled_select">
-                        <select name="" id="">
-                            <option value="">Twiva Influence</option>
-                            <option value="">Twiva Influence</option>
-                            <option value="">Twiva Commerce</option>
-                            <option value="">General Inquiries</option>
-                            <option value="">Twiva Pay</option>
-                        </select>
-                    </div>
-                </div>
-
-
-            </div>
+            <h3 class="section_title">FAQs</h3>
 
             <div class="accordion" id="faqsAccordion">
                 <div class="accordion_item">

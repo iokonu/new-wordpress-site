@@ -2073,10 +2073,11 @@
     text-align: left;
     max-width: none;
     margin: 0;
+    margin-bottom: 40px;
   }
 
   .accordion {
-    padding-left: 180px;
+    padding-left:0;
   }
 }
 
@@ -2736,7 +2737,7 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
   background:$pink;
   h3{
     font-family:$fontHeavy;
-    font-size: 30px;
+    font-size:1.875em;
     font-weight:normal;
   }
   p{
@@ -2879,41 +2880,112 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
 
 .case_study{
   background:#38081D;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding:80px 0;
   position: relative;
   color:$white;
   &:after{
-    content:"";
-    position: absolute;
-    left:0;
-    top:0;
-    width:100%;
-    height:100%;
-    background:url("../images/growth-engine-tetris.svg") no-repeat center  center;
-    background-attachment: fixed;
-    background-size: cover;
+    //content:"";
+    //position: absolute;
+    //left:0;
+    //top:0;
+    //width:100%;
+    //height:100%;
+    //background:url("../images/growth-engine-tetris.svg") no-repeat center  center;
+    //background-attachment: fixed;
+    //background-size: cover;
   }
   &_item{
+    border-bottom:#F1D0DE solid 1px;
     &_header{
-      border-bottom:$white solid 1px;
       display: flex;
       align-items: center;
+      cursor: pointer;
+      position: relative;
       padding:20px 0;
+      padding-right: 110px;
+      @include animation;
+      &:hover{
+        color:$pink;
+      }
+      &.collapsed{
+         &:after{
+           content:"View More";
+         }
+      }
+      &:after{
+        position: absolute;
+        right:0;
+        content:"View Less";
+        font-family:$fontMedium;
+        font-weight: normal;
+        color:$pink;
+        text-align: center;
+        min-width:100px;
+        font-size:1.25em;
+        @include animation;
+      }
       h4{
         font-family:$fontMedium;
         font-weight: normal;
-        font-size:28px;
+        font-size:2.0625em;
       }
-      &_left, &_right{
-        display: flex;
-        align-items: center;
+      p{
+        font-size:1.5625em;
+        font-family:$fontLight;
+        font-weight: normal;
       }
-      &_right{
-        margin-left: auto;
+    }
+    &_body{
+      padding:40px 0;
+      &_grid{
+        display: grid;
+        grid-template-columns:2fr 1fr;
+        grid-gap:70px;
+        margin-bottom:50px;
+        &_left{
+          grid-template-columns:repeat(2, 1fr);
+          grid-gap:40px;
+          display: grid;
+          &_col{
+            border-right:#F1D0DE solid 1px;
+            padding-right: 40px;
+            color:#F1D0DE;
+            h4{
+              font-family:$fontBold;
+              font-weight: normal;
+              font-size:3em;
+              line-height:1;
+              margin-bottom:8px;
+            }
+            p{
+              font-family:$fontMedium;
+              font-size:1.5em;
+            }
+          }
+        }
+        &_right{
+          grid-template-rows:repeat(2, 1fr);
+          grid-gap:60px;
+          display: grid;
+          &_col{
+            h4{
+              font-family:$fontLight;
+              font-weight: normal;
+              font-size:1em;
+              margin-bottom:8px;
+            }
+            p{
+              font-family:$fontRegular;
+              font-size:1.5em;
+            }
+          }
+        }
+      }
+      &_summary{
+        font-family:$fontLight;
+        font-size:2.0625em;
+        color:#FDB88D;
+        text-align: center;
       }
     }
   }
@@ -2921,6 +2993,11 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
 .view_more_btn{
   font-family:$fontMedium;
   color:$pink;
-  font-size:20px;
-  padding:10px 30px;
+  font-size:1.25em;
+  padding:12px 30px;
+  @include animation;
+  &:hover{
+    background:$pink;
+    color:$textColor;
+  }
 }

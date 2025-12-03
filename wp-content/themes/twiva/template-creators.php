@@ -24,7 +24,7 @@ get_header();
                     <h1 class="hero_banner_item_title"><?php the_title() ?></h1>
                     <div class="hero_banner_item_excerpt">
                         <?php the_content(); ?>
-                        <a href="" class="primary_cta"><span>Join The Twiva Community</span></a>
+                        <a href="https://twiva.com/login" class="primary_cta"><span>Join The Twiva Community</span></a>
                     </div>
 
                 </div>
@@ -56,7 +56,7 @@ get_header();
                             <p class="parallax_grid_content_excerpt">
                                 Twiva Academy is your dedicated space to master new skills, unlock advanced strategies, and accelerate your journey from passionate creator to respected professional.
                             </p>
-                            <a href="" class="inline_link">Explore Twiva Academy</a>
+<!--                            <a href="" class="inline_link">Explore Twiva Academy</a>-->
                         </div>
                     </div>
                 </div>
@@ -73,7 +73,7 @@ get_header();
                             <p class="parallax_grid_content_excerpt">
                                 Get matched with premium brand campaigns and launch your own social storefront to sell products, earn affiliate commissions, and create multiple revenue streams from your content
                             </p>
-                            <a href="" class="inline_link">Explore Twiva Influence</a>
+<!--                            <a href="" class="inline_link">Explore Twiva Influence</a>-->
                         </div>
                     </div>
                 </div>
@@ -90,7 +90,7 @@ get_header();
                             <p class="parallax_grid_content_excerpt">
                                 Twiva Pay is your financial partner, designed to protect your earnings, maximize your income, and unlock opportunities that let you invest in your career.
                             </p>
-                            <a href="" class="inline_link">Explore Twiva Pay</a>
+<!--                            <a href="" class="inline_link">Explore Twiva Pay</a>-->
                         </div>
                     </div>
                 </div>
@@ -104,63 +104,39 @@ get_header();
             <div class="testimonial_slider">
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                    </p>
-                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        I had a very nice experience with Twiva platform, it has helped me enhance my knowledge and awareness as a creator through trainings tailored every Tuesdays and Thursdays. Most important to note, Twiva connected me with brands as campaigns, increasing income and strengthening my skills as a Creator.
                     </p>
                     <div class="testimonial_slider_card_name">Maurice Obuya</div>
                 </div>
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        Being part of Twiva has been an incredible 1 year 3 months journey of growth, learning, and opportunity. Overall, Twiva has not only helped me monetize my influence but has also shaped me into a more skilled, confident, and goal-driven digital marketer. I’m proud to be part of this community that empowers young people to turn their passion into income.
                     </p>
                     <div class="testimonial_slider_card_name">Esther Kangethe</div>
                 </div>
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        I knew about Twiva via Instagram. My experience with Twiva has been one of a kind. I've got to learn skills in marketing, content creation and networking. My highlights include the fact that Twiva links influencers with brands to work with. I'm also glad that via Twiva, I'm able to increase my income as a reseller.
                     </p>
                     <div class="testimonial_slider_card_name">Michael Oduor</div>
                 </div>
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        Twiva has helped me grow as a content creator, digital marketer, and businessperson. I’d definitely recommend it to anyone who wants to turn their influence into real value. I’ve also learned how to create more impactful, brand driven content a skill that’s helped me grow my online presence and attract even more opportunities.
                     </p>
                     <div class="testimonial_slider_card_name">Dickson Murage</div>
                 </div>
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        My experience with Twiva has been great, I've learned to create an eShop, add products and resell, I've acquired basic digital marketing skills that has enabled me to work with several brands like Deed Technologies, Fragrance Kenya,Armco and Zentech Electronics.This has made me increase my income apart from the commission from reselling products.
                     </p>
-                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana</div>
+                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana </div>
                 </div>
                 <div class="testimonial_slider_card">
                     <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
+                        My experience working with Twiva has been awesome. I recall a campaign we did in February about mental health and it not only helped me but also my friends and family who were around me.
                     </p>
-                    <div class="testimonial_slider_card_name">Maurice Obuya</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                    </p>
-                    <div class="testimonial_slider_card_name">Esther Kangethe</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                    </p>
-                    <div class="testimonial_slider_card_name">Michael Oduor</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience with Twiva has been great. I've learned to create an eShop, add products, and resell. I've acquired basic digital marketing skills that have enabled me to work with several brands, which has made me increase my income apart from the commission from reselling products.
-                    </p>
-                    <div class="testimonial_slider_card_name">Dickson Murage</div>
+                    <div class="testimonial_slider_card_name">Adika Lwegado</div>
                 </div>
             </div>
         </section>
@@ -169,7 +145,7 @@ get_header();
                 <h3 class="section_title">Ready To Turn Your Creativity Into Your Career?</h3>
                 <p class="section_excerpt">You're not just signing up for a platform—you're joining a movement. Become part of Africa's most powerful creator ecosystem.</p>
                 <div class="callout_section_cta">
-                    <a href="" class="primary_cta"><span>Join the Community</span></a>
+                    <a href="https://twiva.com/login" class="primary_cta"><span>Join the Community</span></a>
                 </div>
             </div>
         </section>
@@ -177,13 +153,5 @@ get_header();
     </div>
 
 
-
-<!--    <main id="main-content">-->
-<!--        --><?php
-//    while ( have_posts() ) : the_post();
-//        the_content();
-//    endwhile;
-//    ?>
-<!--    </main>-->
 <?php
 get_footer();

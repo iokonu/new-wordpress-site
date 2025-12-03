@@ -60,7 +60,7 @@ get_header();
                         <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-commerce.svg" alt=""></div>
                         <h4 class="parallax_grid_content_title">Open Your Social Storefront</h4>
                         <p class="parallax_grid_content_excerpt">Sell products directly to your audience with your own customisable digital store, affiliate programs, and stoppable content.</p>
-                        <a href="" class="inline_link">Discover Twiva Commerce</a>
+<!--                        <a href="" class="inline_link">Discover Twiva Commerce</a>-->
                     </div>
                 </div>
             </div>
@@ -75,7 +75,7 @@ get_header();
                         <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-influence-logo.svg" alt=""></div>
                         <h4 class="parallax_grid_content_title">Find Brand Deals That Fit Your Voice.</h4>
                         <p class="parallax_grid_content_excerpt">Our smart-matching technology ensures you collaborate on projects you truly love, building your portfolio and your income.</p>
-                        <a href="" class="inline_link">Discover Twiva Influence</a>
+<!--                        <a href="" class="inline_link">Discover Twiva Influence</a>-->
                     </div>
                 </div>
             </div>
@@ -90,7 +90,7 @@ get_header();
                         <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-pay-logo.svg" alt=""></div>
                         <h4 class="parallax_grid_content_title">Get Paid Faster, Keep More.</h4>
                         <p class="parallax_grid_content_excerpt">Enjoy instant, secure payouts, track your earnings, and unlock exclusive financial products like tax optimization and credit—all designed for the creator economy.</p>
-                        <a href="" class="inline_link">Discover Twiva Pay</a>
+<!--                        <a href="" class="inline_link">Discover Twiva Pay</a>-->
                     </div>
                 </div>
             </div>
@@ -105,7 +105,7 @@ get_header();
                         <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-academy-logo.svg" alt=""></div>
                         <h4 class="parallax_grid_content_title">Go Pro, Not Slow.</h4>
                         <p class="parallax_grid_content_excerpt">Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.</p>
-                        <a href="" class="inline_link">Discover Twiva Academy</a>
+<!--                        <a href="" class="inline_link">Discover Twiva Academy</a>-->
                     </div>
                 </div>
             </div>
@@ -134,14 +134,14 @@ get_header();
                             <p class="parallax_grid_content_excerpt">
                                 Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.
                             </p>
-                            <a href="" class="inline_link">Learn More</a>
+                            <a href="<?php echo home_url('/for-creators'); ?>" class="inline_link">Learn More</a>
                         </div>
                     </div>
                     <div class="callout_section">
                         <h3 class="section_title">Ready to Make Your Creativity Work for You?</h3>
                         <p class="section_excerpt">Join thousands of creators already growing with Twiva.</p>
                         <div class="callout_section_cta">
-                            <a href="" class="primary_cta">Join As A Creator</a>
+                            <a href="<?php echo home_url('/for-creators'); ?>" class="primary_cta"><span>Join As A Creator</span></a>
                         </div>
                     </div>
                 </div>
@@ -157,15 +157,15 @@ get_header();
                             <p class="parallax_grid_content_excerpt">
                                 Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data.
                             </p>
-                            <a href="" class="inline_link">Learn More</a>
+                            <a href="<?php echo home_url('/for-brands-agencies'); ?>" class="inline_link">Learn More</a>
                         </div>
                     </div>
                     <div class="callout_section">
                         <h3 class="section_title">Move Beyond Vanity Metrics To Achieve Real ROI.</h3>
                         <p class="section_excerpt">Get cutting-edge influencer marketing and social commerce solutions for your brand.</p>
                         <div class="callout_section_cta">
-                            <a href="" class="primary_cta">Sign Up</a>
-                            <a href="" class="primary_cta">Book A Demo</a>
+                            <a href="https://twiva.com/login" class="primary_cta"><span>Sign Up</span></a>
+                            <a href="javascript:void(0)" class="primary_cta" data-toggle="modal" data-target="#bookDemoModal"><span>Book A Demo</span></a>
                         </div>
                     </div>
                 </div>

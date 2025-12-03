@@ -52,8 +52,8 @@
                           <h4 class="accordion_toggle active">Who We Serve</h4>
                           <div class="footer_acc_content active">
                               <ul class="footer_nav">
-                                  <li><a href="">Creators</a></li>
-                                  <li><a href="">Brands & Agencies</a></li>
+                                  <li><a href="<?php echo home_url('/for-creators'); ?>">Creators</a></li>
+                                  <li><a href="<?php echo home_url('/for-brands-agencies'); ?>">Brands & Agencies</a></li>
                               </ul>
                           </div>
                       </div>
@@ -81,9 +81,10 @@
                           <h4 class="accordion_toggle">About Us</h4>
                           <div class="footer_acc_content">
                               <ul class="footer_nav">
-                                  <li><a href="">Our People</a></li>
-                                  <li><a href="">Our Values</a></li>
-                                  <li><a href="">Our Partners</a></li>
+                                  <li><a href="<?php echo home_url('/about-us/#our-story'); ?>">Our Story</a></li>
+                                  <li><a href="<?php echo home_url('/about-us/#our-mission'); ?>">Our Mission & Vision</a></li>
+                                  <li><a href="<?php echo home_url('/about-us/#our-partners'); ?>">Our Partners</a></li>
+                                  <li><a href="<?php echo home_url('/about-us/#our-values'); ?>">Our Values</a></li>
                               </ul>
                           </div>
                       </div>
@@ -121,8 +122,8 @@
                      <div class="footer_bottom_grid_left">
                          <h4>Get the App</h4>
                          <ul class="app_download">
-                             <li><a href="https://apps.apple.com/us/app/twiva/id6444508375" title="Download the Twiva IOS app today" aria-label="Download the Twiva IOS app today"><img src="<?php echo get_template_directory_uri(); ?>/images/appstore.svg" alt="Download the Twiva IOS app today"></a></li>
-                             <li><a href="https://play.google.com/store/apps/details?id=com.twiva.ke" title="Download the Twiva Android app today" aria-label="Download the Twiva Android app today"><img src="<?php echo get_template_directory_uri(); ?>/images/playstore.svg" alt="Download the Twiva Android app today"></a></li>
+                             <li><a href="https://apps.apple.com/us/app/twiva/id6444508375" title="Download the Twiva IOS app today" aria-label="Download the Twiva IOS app today" target="_blank"><img src="<?php echo get_template_directory_uri(); ?>/images/appstore.svg" alt="Download the Twiva IOS app today"></a></li>
+                             <li><a href="https://play.google.com/store/apps/details?id=com.twiva.ke" title="Download the Twiva Android app today" aria-label="Download the Twiva Android app today" target="_blank"><img src="<?php echo get_template_directory_uri(); ?>/images/playstore.svg" alt="Download the Twiva Android app today"></a></li>
                          </ul>
                          <h4>Follow Us</h4>
                          <ul class="social_icons">
@@ -201,9 +202,6 @@
                 <symbol id="arrow-right" viewBox="0 0 19 12" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12.4966 11.5751C12.277 11.7947 11.9208 11.7947 11.7011 11.5751C11.4815 11.3554 11.4815 10.9992 11.7011 10.7796L16.1723 6.30837L0.562125 6.31113C0.251506 6.31113 7.96308e-05 6.05966 2.99713e-05 5.74903C2.89071e-05 5.43841 0.251494 5.18699 0.562125 5.18694L16.0156 5.18349L11.1397 0.988492C10.9043 0.78583 10.8784 0.43052 11.081 0.195069C11.2837 -0.0401325 11.6384 -0.0668956 11.8738 0.135683L17.8966 5.32021C18.0152 5.42229 18.0862 5.56919 18.092 5.72556C18.0978 5.88184 18.0383 6.03343 17.9277 6.14402L12.4966 11.5751Z"/>
                 </symbol>
-
-
-
 
             </svg>
         </div>
