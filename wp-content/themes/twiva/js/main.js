@@ -136,6 +136,91 @@ $(document).ready(function () {
         }
     });
 
+
+    $("#bookDemoForm").validate({
+        rules: {
+            first_name: {
+                required: true,
+                minlength: 2,
+                maxlength: 50
+            },
+            last_name: {
+                required: true,
+                minlength: 2,
+                maxlength: 50
+            },
+            email: {
+                required: true,
+                email: true,
+                maxlength: 100
+            },
+            phone_number: {
+                required: true,
+                phoneUS: true
+            }
+        },
+        messages: {
+            first_name: {
+                required: "Please enter your first name",
+                minlength: "First name must be at least 2 characters",
+                maxlength: "First name cannot exceed 50 characters"
+            },
+            last_name: {
+                required: "Please enter your last name",
+                minlength: "Last name must be at least 2 characters",
+                maxlength: "Last name cannot exceed 50 characters"
+            },
+            email: {
+                required: "Please enter your email address",
+                email: "Please enter a valid email address",
+                maxlength: "Email cannot exceed 100 characters"
+            },
+            phone_number: {
+                required: "Please enter your phone number",
+                phoneUS: "Please enter a valid phone number"
+            }
+        },
+        errorElement: "span",
+        errorClass: "error_message",
+        errorPlacement: function(error, element) {
+            error.insertAfter(element);
+        },
+        highlight: function(element) {
+            $(element).addClass("error_field");
+        },
+        unhighlight: function(element) {
+            $(element).removeClass("error_field");
+        },
+        submitHandler: function(form) {
+            // If using reCAPTCHA, trigger it
+            if (typeof grecaptcha !== 'undefined') {
+                grecaptcha.execute();
+            } else {
+                form.submit();
+            }
+        }
+    });
+
+    var urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.has('success') || urlParams.has('error')) {
+        // Open the modal
+        $('#bookDemoModal').modal('show');
+
+        // Remove the parameter from URL without reloading (optional, keeps URL clean)
+        if (window.history.replaceState) {
+            var cleanUrl = window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+        }
+    }
+
+    // Reset form when modal is closed
+    $('#bookDemoModal').on('hidden.bs.modal', function () {
+        $('#bookDemoForm')[0].reset();
+        $('#demoSuccessMessage').hide();
+        $('#demoErrorMessage').hide();
+    });
+
 });
 
 $(window).on('scroll', function () {

@@ -15,30 +15,64 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="form_grid">
-                    <div class="form_grid_col">
-                        <div class="form_group">
-                            <input type="text" placeholder="First Name">
+                <?php if ($_GET['success']) { ?>
+                    <div class="success_message <?php if ($_GET['success']) { echo "form_submitted"; } ?>">
+                        <div>
+                            <img src="<?php echo get_template_directory_uri(); ?>/images/highfive.gif" alt="High Five Emoji">
+                            <p>
+                                Thank you for your interest! <br>
+                                One of our representatives will contact you shortly to schedule your demo.
+                            </p>
                         </div>
                     </div>
-                    <div class="form_grid_col">
-                        <div class="form_group">
-                            <input type="text" placeholder="Last Name">
+                <?php } ?>
+
+                <form action="<?php echo esc_url( admin_url('admin-post.php') ); ?>" method="post" id="bookDemoForm" novalidate>
+                    <?php if ($_GET['error']) { ?>
+                        <div class="notification error">
+                            Your request could not be sent. Please try again!
+                        </div>
+                    <?php } ?>
+
+                    <div class="form_grid">
+                        <div class="form_grid_col">
+                            <div class="form_group">
+                                <label for="first_name" class="form_group_label">First Name<span>*</span></label>
+                                <input type="text" name="first_name" id="first_name" placeholder="Enter your first name" aria-label="Enter your first name">
+                            </div>
+                        </div>
+                        <div class="form_grid_col">
+                            <div class="form_group">
+                                <label for="last_name" class="form_group_label">Last Name<span>*</span></label>
+                                <input type="text" name="last_name" id="last_name" placeholder="Enter your last name" aria-label="Enter your last name">
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="form_group">
-                    <input type="text" placeholder="Company Name">
-                </div>
-                <div class="form_group">
-                    <input type="email" placeholder="Email Address">
-                </div>
-                <div class="form_group">
-                    <input type="tel" placeholder="Phone Number">
-                </div>
-                <div class="form_group mgBtZr">
-                    <input type="submit" value="Book a Demo">
-                </div>
+
+                    <div class="form_group">
+                        <label for="email" class="form_group_label">Email Address<span>*</span></label>
+                        <input type="email" name="email" id="email" placeholder="Enter email address" aria-label="Enter email address">
+                    </div>
+
+                    <div class="form_group">
+                        <label for="phone_number" class="form_group_label">Phone Number<span>*</span></label>
+                        <input type="tel" name="phone_number" id="phone_number" placeholder="Enter phone number" aria-label="Enter phone number">
+                    </div>
+
+                    <div class="form_group">
+                        <div class="g-recaptcha"
+                             data-sitekey="6Led-zwqAAAAAJvhQ9caHzq5ifE_w1IhHmxQSXNr"
+                             data-callback="onSubmitDemo"
+                             data-size="invisible"
+                        ></div>
+                    </div>
+
+                    <input type="hidden" name="action" value="book_demo_form">
+
+                    <div class="form_group">
+                        <input type="submit" value="Book Demo">
+                    </div>
+                </form>
             </div>
         </div>
     </div>

@@ -2751,6 +2751,7 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
 
 .modal-body{
   padding:30px;
+  position: relative;
 }
 
 .modal.show .modal-dialog {
@@ -3013,6 +3014,7 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
   height:100%;
   background:$white;
   z-index: 2;
+  padding:25px;
   @include border-radius(10px);
   display: flex;
   align-items: center;
@@ -3027,11 +3029,11 @@ $testimonialRotations: 12deg, -6deg, 12deg, -6deg;
   img{
     @include border-radius(50%);
     width:100%;
-    max-width:200px;
-    margin-bottom:2rem;
+    max-width:100px;
+    margin-bottom:30px;
   }
   p{
-    font-size:1.2em;
+    font-size:1em;
   }
 }
 

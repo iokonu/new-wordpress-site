@@ -455,7 +455,6 @@ add_action('admin_post_nopriv_contact_form', 'contact_form');
 add_action('admin_post_contact_form', 'contact_form');
 
 
-
 class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
     // Track children on the element itself
     function display_element( $element, &$children_elements, $max_depth, $depth = 0, $args, &$output ) {
@@ -523,4 +522,55 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
         $output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
     }
 }
+
+//Book a Demo Lead Form
+function book_demo_form(){
+    $first_name = $_POST['first_name'] ? $_POST['first_name'] : "";
+    $last_name = $_POST['last_name'] ? $_POST['last_name'] : "";
+    $email = $_POST['email'] ? $_POST['email'] : "";
+    $phone = $_POST['phone_number'] ? $_POST['phone_number'] : "";
+
+    $full_name = trim($first_name . ' ' . $last_name);
+
+    $my_post = array(
+        'post_title' => $full_name,
+        'post_status' => 'publish',
+        'post_type' => 'demo_leads',
+    );
+    $post_id = wp_insert_post($my_post);
+
+    if($post_id) {
+        add_post_meta($post_id, 'first_name', $first_name);
+        add_post_meta($post_id, 'last_name', $last_name);
+        add_post_meta($post_id, 'email', $email);
+        add_post_meta($post_id, 'phone_number', $phone);
+        add_post_meta($post_id, 'lead_type', 'Book a Demo'); // To identify the type of lead
+        $to = 'leisonkennedy@gmail.com';
+        $subject = 'New Demo Request from ' . $full_name;
+        $body = "You have received a new demo booking request:\n\n";
+        $body .= "First Name: " . $first_name . "\n";
+        $body .= "Last Name: " . $last_name . "\n";
+        $body .= "Email: " . $email . "\n";
+        $body .= "Phone: " . $phone . "\n\n";
+        $body .= "Lead ID: " . $post_id . "\n";
+        $body .= "View in admin: " . admin_url('post.php?post=' . $post_id . '&action=edit');
+
+        $headers = array(
+            'Content-Type: text/plain; charset=UTF-8',
+            'From: ' . get_bloginfo('name') . ' <noreply@' . parse_url(site_url(), PHP_URL_HOST) . '>',
+            'Reply-To: ' . $full_name . ' <' . $email . '>'
+        );
+
+        wp_mail($to, $subject, $body, $headers);
+        $redirect_url = add_query_arg('success', '1', wp_get_referer());
+        wp_redirect($redirect_url);
+        exit;
+    } else {
+        $redirect_url = add_query_arg('error', '1', wp_get_referer());
+        wp_redirect($redirect_url);
+        exit;
+    }
+}
+add_action('admin_post_nopriv_book_demo_form', 'book_demo_form');
+add_action('admin_post_book_demo_form', 'book_demo_form');
 
