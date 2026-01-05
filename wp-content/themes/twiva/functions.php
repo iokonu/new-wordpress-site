@@ -13,7 +13,6 @@ add_action( 'init', 'mytheme_register_menus' );
 
 //add_action( 'after_setup_theme', 'mytheme_register_menus' );
 
-/* Disable WordPress Admin Bar for all users */
 add_filter( 'show_admin_bar', '__return_false' );
 
 add_action( 'wp_enqueue_scripts', function() {
@@ -42,12 +41,12 @@ function cptui_register_my_cpts() {
      */
 
     $labels = [
-        "name" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
+        "name" => esc_html__( "Hero Banner", "Twiva" ),
+        "singular_name" => esc_html__( "Hero Banner", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Hero Banner", "PsychosocialIntervention" ),
+        "label" => esc_html__( "Hero Banner", "Twiva" ),
         "labels" => $labels,
         "description" => "",
         "public" => true,
@@ -79,6 +78,71 @@ function cptui_register_my_cpts() {
 
 add_action( 'init', 'cptui_register_my_cpts' );
 
+//Homepage Highlights
+function cptui_register_my_cpts_homepage() {
+
+    /**
+     * Post Type: Highlights
+     */
+
+    $labels = [
+        "name" => esc_html__( "HighLights", "Twiva" ),
+        "singular_name" => esc_html__( "HighLight", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "HighLights", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add HighLights",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "homepage", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-admin-home",
+        "supports" => [ "title", "editor", "thumbnail", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "homepage_highlights", $args );
+}
+add_action( 'init', 'cptui_register_my_cpts_homepage' );
+function register_homepage_taxonomy() {
+
+    $labels = [
+        "name"              => esc_html__( "Homepage Highlights Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Homepage Highlights Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
+    ];
+
+    $args = [
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "homepage-category" ],
+        "show_in_quick_edit"=> true,
+    ];
+
+    register_taxonomy( "homepage_category", [ "homepage_highlights" ], $args );
+}
+add_action( 'init', 'register_homepage_taxonomy' );
 
 
 
@@ -98,12 +162,12 @@ function cptui_register_my_cpts_partners() {
      */
 
     $labels = [
-        "name" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
+        "name" => esc_html__( "Our Partners", "Twiva" ),
+        "singular_name" => esc_html__( "Our Partners", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Our Partners", "PsychosocialIntervention" ),
+        "label" => esc_html__( "Our Partners", "Twiva" ),
         "labels" => $labels,
         "description" => "Use this to add Our Partners",
         "public" => true,
@@ -125,7 +189,7 @@ function cptui_register_my_cpts_partners() {
         "rewrite" => [ "slug" => "partners", "with_front" => true ],
         "query_var" => true,
         "menu_icon" => "dashicons-groups",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
+        "supports" => [ "title", "thumbnail", ],
         "show_in_graphql" => false,
     ];
 
@@ -134,21 +198,48 @@ function cptui_register_my_cpts_partners() {
 
 add_action( 'init', 'cptui_register_my_cpts_partners' );
 
-function cptui_register_my_cpts_team() {
 
-    /**
-     * Post Type: Our Team
-     */
+
+function register_partners_taxonomy() {
 
     $labels = [
-        "name" => esc_html__( "Our Team", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Our Team", "PsychosocialIntervention" ),
+        "name"              => esc_html__( "Partners Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Partner Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Our Team", "PsychosocialIntervention" ),
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "partners-category" ],
+        "show_in_quick_edit"=> true,
+    ];
+
+    register_taxonomy( "partners_category", [ "our_partners" ], $args );
+}
+
+add_action( 'init', 'register_partners_taxonomy' );
+
+function cptui_register_my_cpts_mission() {
+
+    /**
+     * Post Type: Our Mission
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Mission", "Twiva" ),
+        "singular_name" => esc_html__( "Our Mission", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Mission", "Twiva" ),
         "labels" => $labels,
-        "description" => "Use this to add Our Team",
+        "description" => "Use this to add Mission & Vision",
         "public" => true,
         "publicly_queryable" => true,
         "show_ui" => true,
@@ -168,14 +259,14 @@ function cptui_register_my_cpts_team() {
         "rewrite" => [ "slug" => "team", "with_front" => true ],
         "query_var" => true,
         "menu_icon" => "dashicons-admin-users",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
+        "supports" => [ "title", "editor", "thumbnail" ],
         "show_in_graphql" => false,
     ];
 
-    register_post_type( "our_team", $args );
+    register_post_type( "our_mission", $args );
 }
 
-add_action( 'init', 'cptui_register_my_cpts_team' );
+add_action( 'init', 'cptui_register_my_cpts_mission' );
 
 
 function cptui_register_my_cpts_values() {
@@ -185,12 +276,12 @@ function cptui_register_my_cpts_values() {
      */
 
     $labels = [
-        "name" => esc_html__( "Our Values", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Our Values", "PsychosocialIntervention" ),
+        "name" => esc_html__( "Our Values", "Twiva" ),
+        "singular_name" => esc_html__( "Our Values", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Our Values", "PsychosocialIntervention" ),
+        "label" => esc_html__( "Our Values", "Twiva" ),
         "labels" => $labels,
         "description" => "",
         "public" => true,
@@ -212,7 +303,7 @@ function cptui_register_my_cpts_values() {
         "rewrite" => [ "slug" => "our_values", "with_front" => true ],
         "query_var" => true,
         "menu_icon" => "dashicons-admin-multisite",
-        "supports" => [ "title", "editor", "thumbnail" ],
+        "supports" => [ "title", "editor", "thumbnail", "excerpt" ],
         "show_in_graphql" => false,
     ];
 
@@ -222,181 +313,58 @@ function cptui_register_my_cpts_values() {
 add_action( 'init', 'cptui_register_my_cpts_values' );
 
 
-
-function cptui_register_my_cpts_cta() {
-
-    /**
-     * Post Type: Callout Banner
-     */
-
-    $labels = [
-        "name" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
-    ];
-
-    $args = [
-        "label" => esc_html__( "Callout Banner", "PsychosocialIntervention" ),
-        "labels" => $labels,
-        "description" => "",
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
-        "has_archive" => false,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "callout_banner", "with_front" => true ],
-        "query_var" => true,
-        "menu_icon" => "dashicons-editor-paste-word",
-        "supports" => [ "title", "editor", "thumbnail" ],
-        "show_in_graphql" => false,
-    ];
-
-    register_post_type( "callout_banner", $args );
-}
-
-add_action( 'init', 'cptui_register_my_cpts_cta' );
-
-
-function cptui_register_my_cpts_impact() {
-
-    /**
-     * Post Type: Callout Banner
-     */
-
-    $labels = [
-        "name" => esc_html__( "Our Impact", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Our Impact", "PsychosocialIntervention" ),
-    ];
-
-    $args = [
-        "label" => esc_html__( "Impact Numbers", "PsychosocialIntervention" ),
-        "labels" => $labels,
-        "description" => "",
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
-        "has_archive" => false,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "impact", "with_front" => true ],
-        "query_var" => true,
-        "menu_icon" => "dashicons-chart-bar",
-        "supports" => [ "title", "editor", "thumbnail", "custom-fields" ],
-        "show_in_graphql" => false,
-    ];
-
-    register_post_type( "impact", $args );
-}
-
-add_action( 'init', 'cptui_register_my_cpts_impact' );
-
-
 function cptui_register_my_cpts_testimonials() {
 
-    /**
-     * Post Type: Testimonials
-     */
-
     $labels = [
-        "name" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
+        "name" => esc_html__( "Testimonials", "Twiva" ),
+        "singular_name" => esc_html__( "Testimonial", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Testimonials", "PsychosocialIntervention" ),
+        "label" => esc_html__( "Testimonials", "Twiva" ),
         "labels" => $labels,
-        "description" => "",
         "public" => true,
         "publicly_queryable" => true,
         "show_ui" => true,
         "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
         "has_archive" => false,
         "show_in_menu" => true,
         "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
         "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "testimonials", "with_front" => true ],
-        "query_var" => true,
+        "rewrite" => [ "slug" => "testimonials" ],
         "menu_icon" => "dashicons-awards",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
-        "show_in_graphql" => false,
+        "supports" => [ "title", "editor", "custom-fields" ],
     ];
 
     register_post_type( "testimonials", $args );
 }
-
 add_action( 'init', 'cptui_register_my_cpts_testimonials' );
 
-
-function cptui_register_my_cpts_site_config() {
-
-    /**
-     * Post Type: Testimonials
-     */
+function register_testimony_taxonomy() {
 
     $labels = [
-        "name" => esc_html__( "Site Config", "PsychosocialIntervention" ),
-        "singular_name" => esc_html__( "Site Config", "PsychosocialIntervention" ),
+        "name"              => esc_html__( "Testimony Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Testimony Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
     ];
 
     $args = [
-        "label" => esc_html__( "Site Config", "PsychosocialIntervention" ),
-        "labels" => $labels,
-        "description" => "",
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => true,
-        "rest_base" => "",
-        "rest_controller_class" => "WP_REST_Posts_Controller",
-        "rest_namespace" => "wp/v2",
-        "has_archive" => false,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "delete_with_user" => false,
-        "exclude_from_search" => false,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => false,
-        "can_export" => false,
-        "rewrite" => [ "slug" => "site_config", "with_front" => true ],
-        "query_var" => true,
-        "menu_icon" => "dashicons-admin-comments",
-        "supports" => [ "title", "editor", "thumbnail", "excerpt", "custom-fields" ],
-        "show_in_graphql" => false,
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "testimony-category" ],
+        "show_in_quick_edit"=> true,
     ];
 
-    register_post_type( "site_config", $args );
+    register_taxonomy( "testimony_category", [ "testimonials" ], $args );
 }
 
-add_action( 'init', 'cptui_register_my_cpts_site_config' );
+add_action( 'init', 'register_testimony_taxonomy' );
+
 
 //Contact Us Lead Form
 function contact_form(){
@@ -427,7 +395,7 @@ function contact_form(){
         add_post_meta($post_id, 'message', $message);
 
         // Send email notification
-        $to = 'leisonkennedy@gmail.com';
+        $to = 'info@twiva.co.ke';
         $subject = 'New Contact Form Submission from ' . $name;
 
         // Email body
@@ -563,7 +531,7 @@ function book_demo_form(){
         add_post_meta($post_id, 'lead_type', 'Book a Demo');
 
         // Send email notification
-        $to = 'leisonkennedy@gmail.com';
+        $to = 'businessdevelopment@twiva.com';
         $subject = 'New Demo Request from ' . $full_name;
 
         // Email body
@@ -598,4 +566,372 @@ function book_demo_form(){
 }
 add_action('admin_post_nopriv_book_demo_form', 'book_demo_form');
 add_action('admin_post_book_demo_form', 'book_demo_form');
+
+
+function cptui_register_my_cpts_faqs() {
+
+    /**
+     * Post Type: FAQs
+     */
+
+    $labels = [
+        "name" => esc_html__( "FAQs", "Twiva" ),
+        "singular_name" => esc_html__( "FAQs", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "FAQs", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add FAQs",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "faqs", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-editor-help",
+        "supports" => [ "title", "editor" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "faqs", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_faqs' );
+
+
+function cptui_register_my_cpts_portfolio() {
+
+    $labels = [
+        "name" => esc_html__( "Portfolio", "Twiva" ),
+        "singular_name" => esc_html__( "Portfolio", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Portfolio", "Twiva" ),
+        "labels" => $labels,
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "hierarchical" => false,
+        "rewrite" => [ "slug" => "portfolio" ],
+        "menu_icon" => "dashicons-buddicons-groups",
+        "supports" => [ "title", "editor", "custom-fields" ],
+    ];
+
+    register_post_type( "portfolio", $args );
+}
+add_action( 'init', 'cptui_register_my_cpts_portfolio' );
+
+function register_portfolio_taxonomy() {
+
+    $labels = [
+        "name"              => esc_html__( "Portfolio Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Portfolio Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
+    ];
+
+    $args = [
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "portfolio-category" ],
+        "show_in_quick_edit"=> true,
+    ];
+
+    register_taxonomy( "portfolio_category", [ "portfolio" ], $args );
+}
+
+add_action( 'init', 'register_portfolio_taxonomy' );
+
+
+function cptui_register_my_cpts_story() {
+
+    /**
+     * Post Type: Our Story
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Story", "Twiva" ),
+        "singular_name" => esc_html__( "Our Story", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Story", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add Our Story",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "query_var" => true,
+        "menu_icon" => "dashicons-editor-paste-word",
+        "supports" => [ "title", "editor", "thumbnail" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "our_story", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_story' );
+
+function cptui_register_my_cpts_clients() {
+
+    /**
+     * Post Type: Our Clients
+     */
+
+    $labels = [
+        "name" => esc_html__( "Our Clients", "Twiva" ),
+        "singular_name" => esc_html__( "Our Clients", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Our Clients", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add Our Clients",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "clients", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-groups",
+        "supports" => [ "title", "thumbnail", ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "clients", $args );
+}
+
+add_action( 'init', 'cptui_register_my_cpts_clients' );
+
+function register_clients_taxonomy() {
+
+    $labels = [
+        "name"              => esc_html__( "Client Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Client Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
+    ];
+
+    $args = [
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "clients-category" ],
+        "show_in_quick_edit"=> true,
+    ];
+
+    register_taxonomy( "clients_category", [ "clients" ], $args );
+}
+
+add_action( 'init', 'register_clients_taxonomy' );
+
+function my_remove_wp_seo_meta_box() {
+    $post_types = array('our_partners', 'clients', 'our_values');
+
+    foreach ($post_types as $pt) {
+        remove_meta_box('wpseo_meta', $pt, 'normal');
+    }
+}
+add_action('add_meta_boxes', 'my_remove_wp_seo_meta_box', 100);
+
+//Callout Banner
+function cptui_register_my_cpts_callout() {
+
+    /**
+     * Post Type: Callout Banners
+     */
+
+    $labels = [
+        "name" => esc_html__( "Callout Banners", "Twiva" ),
+        "singular_name" => esc_html__( "Callout Banner", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Callout Banners", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add Callout Banners",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "callout", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-feedback",
+        "supports" => [ "title", "editor", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "callout_banners", $args );
+}
+add_action( 'init', 'cptui_register_my_cpts_callout' );
+function register_callout_taxonomy() {
+
+    $labels = [
+        "name"              => esc_html__( "Callout Banners Categories", "Twiva" ),
+        "singular_name"     => esc_html__( "Callout Banners Category", "Twiva" ),
+        "menu_name"         => esc_html__( "Categories", "Twiva" ),
+    ];
+
+    $args = [
+        "labels"            => $labels,
+        "public"            => true,
+        "publicly_queryable"=> true,
+        "hierarchical"      => true,
+        "show_ui"           => true,
+        "show_in_rest"      => true,
+        "show_admin_column" => true,
+        "rewrite"           => [ "slug" => "callout-category" ],
+        "show_in_quick_edit"=> true,
+    ];
+
+    register_taxonomy( "callout_category", [ "callout_banners" ], $args );
+}
+add_action( 'init', 'register_callout_taxonomy' );
+
+function cptui_register_my_cpts_commerce() {
+
+    /**
+     * Post Type: Commerce Steps
+     */
+
+    $labels = [
+        "name" => esc_html__( "Commerce Steps", "Twiva" ),
+        "singular_name" => esc_html__( "Commerce Steps", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Commerce Steps", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add Commerce Steps",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "commerce", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-editor-ltr",
+        "supports" => [ "title", "editor", "thumbnail", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "twiva_commerce_steps", $args );
+}
+add_action( 'init', 'cptui_register_my_cpts_commerce' );
+
+function cptui_register_my_cpts_academy() {
+
+    /**
+     * Post Type: Academy Steps
+     */
+
+    $labels = [
+        "name" => esc_html__( "Academy Steps", "Twiva" ),
+        "singular_name" => esc_html__( "Academy Steps", "Twiva" ),
+    ];
+
+    $args = [
+        "label" => esc_html__( "Academy Steps", "Twiva" ),
+        "labels" => $labels,
+        "description" => "Use this to add Academy Steps",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "rest_controller_class" => "WP_REST_Posts_Controller",
+        "rest_namespace" => "wp/v2",
+        "has_archive" => false,
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "delete_with_user" => false,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "can_export" => false,
+        "rewrite" => [ "slug" => "academy", "with_front" => true ],
+        "query_var" => true,
+        "menu_icon" => "dashicons-welcome-learn-more",
+        "supports" => [ "title", "editor", "thumbnail", "custom-fields" ],
+        "show_in_graphql" => false,
+    ];
+
+    register_post_type( "twiva_academy_steps", $args );
+}
+add_action( 'init', 'cptui_register_my_cpts_academy' );
+
 

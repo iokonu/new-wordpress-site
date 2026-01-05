@@ -30,12 +30,36 @@ get_header();
                 </div>
             </div>
     </div>
-        <section class="section parallax_creative_box">
-            <div class="wrap">
-                <h2 class="section_subtitle">Your Journey to a Limitless Career Starts Here.</h2>
-                <h3 class="section_title">Our Tools And Support Systems Empower You At Every Stage.</h3>
-            </div>
-        </section>
+
+
+        <?php
+        $why_args = array(
+            'post_type' => 'homepage_highlights',
+            'tax_query' => array(
+                array(
+                    'taxonomy' => 'homepage_category',
+                    'field'    => 'slug',
+                    'terms'    => 'creators-page-intro',
+                )
+            )
+        );
+
+        $why_loop = new WP_Query( $why_args );
+
+        if ( $why_loop->have_posts() ): ?>
+            <section class="section parallax_creative_box">
+                <div class="wrap">
+                    <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                        <h2 class="section_subtitle"><?php the_title(); ?></h2>
+                        <h3 class="section_title"><?php echo strip_tags(get_the_content()); ?></h3>
+                    <?php endwhile; ?>
+                </div>
+            </section>
+        <?php
+        endif;
+        wp_reset_postdata();
+        ?>
+
         <div class="home_page_segments">
             <div class="wrap">
                 <ul class="segments_nav">
@@ -44,111 +68,202 @@ get_header();
                     <li><a href="#grow">Grow</a></li>
                 </ul>
             </div>
-            <div id="learn" class="for_creator_learn">
-                <div class="wrap">
-                    <div class="parallax_grid">
-                        <div class="letter_sticker"></div>
-                        <div class="parallax_grid_image">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/great-creators-are-made-not-born.png" alt="">
-                        </div>
-                        <div class="parallax_grid_content">
-                            <h4 class="parallax_grid_content_title">Great creators are made, not born.</h4>
-                            <p class="parallax_grid_content_excerpt">
-                                Twiva Academy is your dedicated space to master new skills, unlock advanced strategies, and accelerate your journey from passionate creator to respected professional.
-                            </p>
-<!--                            <a href="" class="inline_link">Explore Twiva Academy</a>-->
-                        </div>
-                    </div>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'learn',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
+<div id="learn" class="for_creator_learn">
+    <div class="wrap">
+        <div class="parallax_grid">
+            <div class="letter_sticker"></div>
+            <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                <div class="parallax_grid_image">
+                    <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                 </div>
+                <div class="parallax_grid_content">
+                <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                <p class="parallax_grid_content_excerpt">
+                    <?php echo wp_strip_all_tags(get_the_content()); ?>
+                </p>
+                <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                    <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                <?php endif; ?>
             </div>
-            <div id="earn" class="for_creator_earn">
-                <div class="wrap">
-                    <div class="parallax_grid">
-                        <div class="letter_sticker"></div>
-                        <div class="parallax_grid_image">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/Turn-Your-Influence-Into-Your-Income.png" alt="">
-                        </div>
-                        <div class="parallax_grid_content">
-                            <h4 class="parallax_grid_content_title">Turn Your Influence Into Your Income</h4>
-                            <p class="parallax_grid_content_excerpt">
-                                Get matched with premium brand campaigns and launch your own social storefront to sell products, earn affiliate commissions, and create multiple revenue streams from your content
-                            </p>
-<!--                            <a href="" class="inline_link">Explore Twiva Influence</a>-->
-                        </div>
+            <?php endwhile; ?>
+        </div>
+    </div>
+</div>
+<?php endif; wp_reset_postdata(); ?>
+
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'earn',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
+    <div id="earn" class="for_creator_earn">
+        <div class="wrap">
+            <div class="parallax_grid">
+                <div class="letter_sticker"></div>
+                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                    <div class="parallax_grid_image">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                     </div>
-                </div>
-            </div>
-            <div id="grow" class="for_creator_grow">
-                <div class="wrap">
-                    <div class="parallax_grid">
-                        <div class="letter_sticker"></div>
-                        <div class="parallax_grid_image">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/Secure-Your-Financial-Future.png" alt="">
-                        </div>
-                        <div class="parallax_grid_content">
-                            <h4 class="parallax_grid_content_title">Secure Your Financial Future</h4>
-                            <p class="parallax_grid_content_excerpt">
-                                Twiva Pay is your financial partner, designed to protect your earnings, maximize your income, and unlock opportunities that let you invest in your career.
-                            </p>
-<!--                            <a href="" class="inline_link">Explore Twiva Pay</a>-->
-                        </div>
+                    <div class="parallax_grid_content">
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <p class="parallax_grid_content_excerpt">
+                            <?php echo wp_strip_all_tags(get_the_content()); ?>
+                        </p>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
                     </div>
-                </div>
+                <?php endwhile; ?>
             </div>
         </div>
-        <section class="testimonials">
-            <div class="wrap">
-                <h2 class="section_title">Real Stories, Real Success.</h2>
-                <h3 class="section_subtitle">Don't just take our word for it. Meet the creators building thriving careers and shaping Africa's digital economy with Twiva.</h3>
+    </div>
+<?php endif; wp_reset_postdata(); ?>
+
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'grow',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
+    <div id="grow" class="for_creator_grow">
+        <div class="wrap">
+            <div class="parallax_grid">
+                <div class="letter_sticker"></div>
+                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                    <div class="parallax_grid_image">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
+                    </div>
+                    <div class="parallax_grid_content">
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <p class="parallax_grid_content_excerpt">
+                            <?php echo wp_strip_all_tags(get_the_content()); ?>
+                        </p>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
+                    </div>
+                <?php endwhile; ?>
             </div>
-            <div class="testimonial_slider">
-                <div class="testimonial_slider_card">
-                    <p>
-                        I had a very nice experience with Twiva platform, it has helped me enhance my knowledge and awareness as a creator through trainings tailored every Tuesdays and Thursdays. Most important to note, Twiva connected me with brands as campaigns, increasing income and strengthening my skills as a Creator.
-                    </p>
-                    <div class="testimonial_slider_card_name">Maurice Obuya</div>
+        </div>
+    </div>
+<?php endif; wp_reset_postdata(); ?>
+
+        </div>
+
+
+        <?php
+        $why_args = array(
+            'post_type' => 'testimonials',
+            'tax_query' => array(
+                array(
+                    'taxonomy' => 'testimony_category',
+                    'field'    => 'slug',
+                    'terms'    => 'for-creators',
+                )
+            )
+        );
+
+        $why_loop = new WP_Query( $why_args );
+
+        if ( $why_loop->have_posts() ): ?>
+
+            <section class="testimonials">
+                <div class="wrap">
+                    <h2 class="section_title">Real Stories, Real Success.</h2>
+                    <h3 class="section_subtitle">Don't just take our word for it. Meet the creators building thriving careers and shaping Africa's digital economy with Twiva.</h3>
                 </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        Being part of Twiva has been an incredible 1 year 3 months journey of growth, learning, and opportunity. Overall, Twiva has not only helped me monetize my influence but has also shaped me into a more skilled, confident, and goal-driven digital marketer. I’m proud to be part of this community that empowers young people to turn their passion into income.
-                    </p>
-                    <div class="testimonial_slider_card_name">Esther Kangethe</div>
+
+                <div class="testimonial_slider">
+                    <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                        <div class="testimonial_slider_card">
+                            <?php the_content(); ?>
+                            <div class="testimonial_slider_card_name"><?php the_title(); ?></div>
+                        </div>
+                    <?php endwhile; ?>
                 </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        I knew about Twiva via Instagram. My experience with Twiva has been one of a kind. I've got to learn skills in marketing, content creation and networking. My highlights include the fact that Twiva links influencers with brands to work with. I'm also glad that via Twiva, I'm able to increase my income as a reseller.
-                    </p>
-                    <div class="testimonial_slider_card_name">Michael Oduor</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        Twiva has helped me grow as a content creator, digital marketer, and businessperson. I’d definitely recommend it to anyone who wants to turn their influence into real value. I’ve also learned how to create more impactful, brand driven content a skill that’s helped me grow my online presence and attract even more opportunities.
-                    </p>
-                    <div class="testimonial_slider_card_name">Dickson Murage</div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience with Twiva has been great, I've learned to create an eShop, add products and resell, I've acquired basic digital marketing skills that has enabled me to work with several brands like Deed Technologies, Fragrance Kenya,Armco and Zentech Electronics.This has made me increase my income apart from the commission from reselling products.
-                    </p>
-                    <div class="testimonial_slider_card_name">Mercyline Nekesa Wamwana </div>
-                </div>
-                <div class="testimonial_slider_card">
-                    <p>
-                        My experience working with Twiva has been awesome. I recall a campaign we did in February about mental health and it not only helped me but also my friends and family who were around me.
-                    </p>
-                    <div class="testimonial_slider_card_name">Adika Lwegado</div>
-                </div>
-            </div>
-        </section>
-        <section class="callout_section">
-            <div class="wrap">
-                <h3 class="section_title">Ready To Turn Your Creativity Into Your Career?</h3>
-                <p class="section_excerpt">You're not just signing up for a platform—you're joining a movement. Become part of Africa's most powerful creator ecosystem.</p>
-                <div class="callout_section_cta">
-                    <a href="https://twiva.com/login" class="primary_cta"><span>Join the Community</span></a>
-                </div>
-            </div>
-        </section>
+            </section>
+
+        <?php
+        endif;
+        wp_reset_postdata();
+        ?>
+
+        <?php
+        $why_args = array(
+            'post_type'      => 'callout_banners',
+            'posts_per_page' => 1, // optional
+            'tax_query'      => array(
+                array(
+                    'taxonomy' => 'callout_category',
+                    'field'    => 'slug',
+                    'terms'    => 'for-creators',
+                ),
+            ),
+        );
+
+        $why_loop = new WP_Query($why_args);
+
+        if ($why_loop->have_posts()) :
+            while ($why_loop->have_posts()) : $why_loop->the_post(); ?>
+
+                <section class="callout_section">
+                    <div class="wrap">
+                        <h3 class="section_title"><?php the_title(); ?></h3>
+                        <p class="section_excerpt">
+                            <?php echo wp_strip_all_tags(get_the_content()); ?>
+                        </p>
+                        <div class="callout_section_cta">
+                            <?php if ( get_field('callout_external_link') ) : ?>
+                                <a href="<?php the_field('callout_external_link'); ?>" class="primary_cta">
+                                    <span><?php the_field('homepage_highlights_button_text'); ?></span>
+                                </a>
+                            <?php endif; ?>
+                            <?php if ( get_field('has_book_a_demo') ) : ?>
+                                <a href="javascript:void(0)" class="primary_cta" data-toggle="modal" data-target="#bookDemoModal"><span>Book A Demo</span></a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </section>
+
+            <?php endwhile;
+        endif;
+
+        wp_reset_postdata();
+        ?>
         <div class="callout_section_tetris"></div>
     </div>
 

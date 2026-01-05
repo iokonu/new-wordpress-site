@@ -49,10 +49,20 @@ $(document).ready(function () {
 
 
     $(".values_slider").slick({
-        arrows: false,
+        arrows: true,
         dots: true,
         speed: 300,
         slidesToShow: 1,
+        infinite:false,
+        adaptiveHeight: true,
+        responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    arrows: false,
+                }
+            },
+        ]
     });
 
     $(".testimonial_slider").slick({

@@ -58,7 +58,7 @@
 		}
 	}
 	.article_hero_banner {
-		height: 65vh;
+		height: 70vh;
 	}
 }//Max width 1600
 
@@ -116,6 +116,7 @@
 			height: 164px;
 		}
 	}
+
 }//Max width 1280
 
 @media only screen and (max-width: 1280px){
@@ -204,10 +205,37 @@
 		}
 	}
 	.article_hero_banner {
-		height: 55vh;
+		height: 65vh;
 	}
 	.single_page {
 		padding: 40px 0;
+	}
+	.twivapay_metrics_grid{
+		grid-gap: 20px;
+		&_col{
+			&_desc{
+				font-size: 1.3em;
+			}
+			&_title{
+				font-size: 3em;
+			}
+		}
+	}
+
+	.process_grid{
+		gap: 40px;
+		max-width: 1100px;
+		&_item{
+			h4{
+				font-size: 1.3em;
+			}
+		}
+	}
+	.home_page_creators, .home_page_brands, .page-twiva-commerce .home_page_segments #for-creators {
+		padding-left: 240px;
+		.parallax_grid{
+			grid-template-columns: 1.4fr 1fr;
+		}
 	}
 }//Max width 1280
 
@@ -307,6 +335,50 @@
 
 	.case_study_item_body_grid_left_col{
 		padding-right:30px;
+	}
+
+	.twivapay_metrics_grid{
+		grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+		&_col{
+			&_desc{
+				font-size: 1.2em;
+			}
+			&_title{
+				font-size:2.6em;
+			}
+		}
+	}
+
+	.process_grid {
+		gap: 30px;
+		max-width: none;
+		&_item{
+			padding: 25px;
+			padding-bottom: 70px;
+			&_number{
+				font-size: 70px;
+			}
+		}
+	}
+
+	.academy_features{
+		gap:1.5em;
+		li{
+			img{
+				max-width: 44px;
+			}
+			h4{
+				font-size:1.3em;
+			}
+		}
+	}
+
+	.about_page .parallax_grid {
+		grid-gap: 2rem;
+	}
+
+	.about_page .values_slider {
+		padding-top:30px;
 	}
 
 }//Max width 1100
@@ -530,15 +602,6 @@
 	}
 
 	.wysiwyg{
-		.wp-block-quote{
-			font-size: 2em;
-			padding: 40px;
-			&:before{
-				width: 42px;
-				height: 42px;
-				background-size: 34px;
-			}
-		}
 		h1{
 			font-size: 3em;
 		}
@@ -638,6 +701,78 @@
 			margin-bottom:40px;
 		}
 	}
+	.twivapay_metrics_grid {
+		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		&_col_title {
+			font-size: 2.4em;
+		}
+	}
+
+	.section_growth_engine{
+		&:after{
+			display: none;
+		}
+	}
+
+	.process_grid{
+		grid-template-columns: repeat(2, 1fr);
+		.process_grid_item{
+			&:nth-child(1) {
+				grid-column: span 2;
+			}
+			&:nth-child(4),
+			&:nth-child(5) {
+				grid-column: span 1;
+			}
+		}
+
+	}
+
+	.home_page_creators, .home_page_brands, .page-twiva-commerce .home_page_segments #for-creators {
+		padding-left: 0;
+	}
+
+	.page-twiva-commerce .home_page_segments .parallax_grid{
+		margin-bottom: 80px;
+	}
+	.page-twiva-commerce{
+		.segments_nav{
+			background: #38081d;
+		}
+	}
+
+	.academy_features {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.blogs_category_excerpt{
+		max-width: none;
+		text-align: center;
+		margin-bottom: 40px;
+		font-size: 1.3em;
+	}
+	.blog_menu {
+		white-space: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		-ms-overflow-style: -ms-autohiding-scrollbar;
+		margin-bottom: 40px;
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	.wysiwyg{
+		.wp-block-quote{
+			margin: 30px 0;
+			font-size: 1.2em;
+			padding-left: 60px;
+			&:before{
+				width: 38px;
+				height: 38px;
+				background-size: 38px;
+			}
+		}
+	}
 
 }//max width 960
 
@@ -714,17 +849,6 @@
 		font-size: 1.7em;
 	}
 
-	//.about_page{
-	//	.parallax_grid {
-	//		display: block;
-	//	}
-	//	.parallax_grid_content {
-	//		max-width:none;
-	//	}
-	//	.parallax_grid_image{
-	//		margin-bottom:30px;
-	//	}
-	//}
 	.parallax_grid {
 		display: block;
 	}
@@ -891,20 +1015,6 @@
 		height: 420px;
 	}
 
-	.wysiwyg{
-		.wp-block-quote {
-			font-size: 1.4em;
-			padding: 0;
-			padding-left: 50px;
-			margin-bottom:30px;
-			p, >*{
-				text-align: left;
-			}
-			&:before{
-				top: 0;
-			}
-		}
-	}
 
 	.case_study_item_header{
 		padding-right: 40px;
@@ -922,7 +1032,90 @@
 		width:450px;
 	}
 
+	.twivapay_metrics_grid {
+		grid-gap:30px;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		&_col {
+			padding-right: 0;
+			&:nth-of-type(2), &:nth-of-type(4){
+				border-right: none;
+			}
+			&_title {
+				font-size: 2em;
+				margin-bottom: 10px;
+			}
+			&_desc {
+				font-size: 1.1em;
+			}
+		}
 
+	}
+
+	.process_grid{
+		gap: 1.2rem;
+		&_item {
+			padding: 1.2em;
+			padding-bottom: 60px;
+			h4{
+				font-size: 1.2em;
+			}
+			img{
+				max-width: 44px;
+				margin-bottom: 15px;
+			}
+			&_number {
+				font-size: 60px;
+			}
+		}
+	}
+
+	.page-twiva-commerce{
+		.home_page_segments{
+			.parallax_grid{
+				margin-bottom: 60px;
+			}
+		}
+	}
+
+	.academy_features {
+		gap: 1.2em;
+	}
+
+	.blog_menu{
+		grid-gap:0;
+		li a{
+			padding:14px 28px;
+		}
+	}
+	.blogs_category_excerpt{
+		margin-bottom: 30px;
+		font-size: 1.2em;
+	}
+
+	.default_page_banner {
+		height: 360px;
+	}
+
+	.for_brands_stats{
+		grid-gap: 15px;
+		padding: 15px;
+		&_number{
+			font-size: 1.8em;
+		}
+	}
+
+	.wysiwyg{
+		.wp-block-quote{
+			font-size: 1.1em;
+			padding-left: 43px;
+			line-height: 1.3;
+			&:before{
+				width: 30px;
+				height: 30px;
+				background-size: 30px;
+			}
+		}
+	}
 
 }//max width 768
 
@@ -1149,15 +1342,6 @@
 		:where(.is-layout-flex) {
 			gap: 8px;
 		}
-		.wp-block-quote{
-			font-size: 1.2em;
-			padding-left: 40px;
-			&:before {
-				width: 30px;
-				height: 30px;
-				background-size: 30px;
-			}
-		}
 	}
 
 	.case_study_item_body_grid_left {
@@ -1191,6 +1375,110 @@
 	}
 	.modal-header, .modal-body {
 		padding: 1.2rem;
+	}
+	.twivapay_metrics_grid {
+		grid-gap:15px;
+		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+		&_col {
+			&_title {
+				font-size: 1.6em;
+			}
+			&_desc {
+				font-size: 1em;
+			}
+		}
+	}
+
+	.process_grid{
+		gap: 1rem;
+		grid-template-columns: 1fr;
+		&_item {
+			padding: 1em;
+			padding-bottom:50px;
+			grid-column: auto !important;
+			h4{
+				font-size:1.1em;
+			}
+			img{
+				max-width: 40px;
+			}
+			&_number {
+				font-size: 50px;
+			}
+		}
+	}
+	.academy_features {
+		grid-template-columns: repeat(1, 1fr);
+		li{
+			padding: 1.2em;
+		}
+	}
+	.page-twiva-academy .parallax_grid_content_wysiwyg ul{
+		grid-template-columns: repeat(1, 1fr);
+	}
+
+	.blogs_category_excerpt {
+		margin-bottom: 20px;
+		font-size: 1.1em;
+	}
+	.blog_menu{
+		margin-bottom: 30px;
+		li a {
+			padding: 10px 16px;
+			font-size: 15px;
+		}
+	}
+	.no_post_found{
+		font-size: 16px;
+		svg{
+			width: 50px;
+			height: 50px;
+		}
+	}
+	.default_page_banner {
+		height: 280px;
+	}
+	.for_brands_stats{
+		grid-gap:10px;
+		padding: 10px;
+		&_number{
+			font-size:1.4em;
+		}
+		&_metric{
+			font-size: 14px;
+		}
+	}
+
+	.pagination{
+		.page-numbers{
+			display: none;
+			&.current{
+				display: block;
+			}
+		}
+		.prev, .next{
+			display: block;
+		}
+	}
+	.section_excerpt {
+		font-size: 1em;
+	}
+	.form_group{
+		input[type="submit"]{
+			min-width: 0;
+		}
+	}
+	.modal-header{
+		h3{
+			font-size: 1.575em;
+		}
+	}
+	.form_group input[type="submit"]{
+		font-size: 1.15em;
+	}
+	.close_modal{
+		width: 36px;
+		height: 36px;
 	}
 }//max 500px
 
@@ -1246,6 +1534,17 @@
 	}
 	.case_study_item_body_grid_left_col h4 {
 		font-size: 2em;
+	}
+	.twivapay_metrics_grid {
+		grid-gap: 15px;
+		&_col {
+			border-right: none;
+			border-bottom: #27CDB9 solid 1px;
+			padding-bottom:15px;
+			&_title{
+				font-size:1.6em;
+			}
+		}
 	}
 }//max 330px
 

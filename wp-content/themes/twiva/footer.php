@@ -69,7 +69,7 @@
 
                     <input type="hidden" name="action" value="book_demo_form">
 
-                    <div class="form_group">
+                    <div class="form_group marginbtm-0">
                         <input type="submit" value="Book Demo">
                     </div>
                 </form>
@@ -95,11 +95,11 @@
                           <h4 class="accordion_toggle">Our Ecosystem</h4>
                           <div class="footer_acc_content">
                               <ul class="footer_nav">
-                                  <li><a href="">Twiva Influence</a></li>
-                                  <li><a href="">Twiva Pay</a></li>
-                                  <li><a href="">Twiva Commerce</a></li>
-                                  <li><a href="">Twiva Academy</a></li>
-                                  <li><a href="">Twiva Livestream</a></li>
+                                  <li><a href="<?php echo home_url('/twiva-influence'); ?>">Twiva Influence</a></li>
+                                  <li><a href="<?php echo home_url('/twiva-pay'); ?>">Twiva Pay</a></li>
+                                  <li><a href="<?php echo home_url('/twiva-commerce'); ?>">Twiva Commerce</a></li>
+                                  <li><a href="<?php echo home_url('/twiva-academy'); ?>">Twiva Academy</a></li>
+                                  <li><a href="<?php echo home_url('/twiva-livestream'); ?>">Twiva Livestream</a></li>
                               </ul>
                           </div>
                       </div>
@@ -107,7 +107,7 @@
                           <h4 class="accordion_toggle">Newsroom</h4>
                           <div class="footer_acc_content">
                               <ul class="footer_nav">
-                                  <li><a href="">Blogs</a></li>
+                                  <li><a href="<?php echo home_url('/blogs'); ?>">Blogs</a></li>
                               </ul>
                           </div>
                       </div>
@@ -123,28 +123,67 @@
                           </div>
                       </div>
                       <div class="footer_upper_grid_col">
-                          <h4 class="accordion_toggle">Support</h4>
+                          <h4 class="accordion_toggle">Support/Legal</h4>
                           <div class="footer_acc_content">
                               <ul class="footer_nav">
-                                  <li><a href="">FAQs</a></li>
-                                  <li><a href="">Contact Us</a></li>
-                                  <li><a href="">Privacy Policy</a></li>
-                                  <li><a href="">Terms & Conditions</a></li>
+                                  <li><a href="<?php echo home_url('/support'); ?>">FAQs</a></li>
+                                  <li><a href="<?php echo home_url('/support'); ?>">Contact Us</a></li>
+                                  <li><a href="<?php echo home_url('/privacy-policy'); ?>">Privacy Policy</a></li>
+                                  <li><a href="<?php echo home_url('/terms-conditions'); ?>">Terms & Conditions</a></li>
+                                  <li><a href="<?php echo home_url('/banned-products'); ?>">Banned Products</a></li>
                               </ul>
                           </div>
                       </div>
                       <div class="footer_upper_grid_col">
                           <h4 class="accordion_toggle">Reach Out</h4>
                           <div class="footer_acc_content">
+                              <?php
+                              $support_page = get_page_by_path('support');
+
+                              if ($support_page) {
+                                  $support_id = $support_page->ID;
+                                  $telephone = get_field('contact_us_telephone', $support_id);
+                                  $email     = get_field('contact_us_email', $support_id);
+                                  $address   = get_field('contact_us_address', $support_id);
+                                  $appstore  = get_field('apple_store_link', $support_id);
+                                  $playstore = get_field('google_playstore_link', $support_id);
+                                  $tiktok    = get_field('tiktok_page_link', $support_id);
+                                  $facebook  = get_field('facebook_page_link', $support_id);
+                                  $twitter   = get_field('twitter_page_link', $support_id);
+                                  $instagram = get_field('instagram_page_link', $support_id);
+                                  $linkedin  = get_field('linkedin_page_link', $support_id);
+                                  $pinterest  = get_field('pinterest_page_link', $support_id);
+                                  $youtube  = get_field('youtube_page_link', $support_id);
+                              }
+                              ?>
+
                               <ul class="footer_nav">
-                                  <li><a href="tel:+254715819949">+254715819949</a></li>
-                                  <li><a href="mailto:info@twiva.co.ke">info@twiva.co.ke</a></li>
+
+                                  <?php if (!empty($telephone)) : ?>
+                                      <li>
+                                          <a href="tel:<?php echo esc_attr($telephone); ?>">
+                                              <?php echo esc_html($telephone); ?>
+                                          </a>
+                                      </li>
+                                  <?php endif; ?>
+
+                                  <?php if (!empty($email)) : ?>
+                                      <li>
+                                          <a href="mailto:<?php echo esc_attr($email); ?>">
+                                              <?php echo esc_html($email); ?>
+                                          </a>
+                                      </li>
+                                  <?php endif; ?>
+
                               </ul>
+
                               <p>
-                                  Kose Heights, Argwings Kodhek Road,
-                                  Hurlingham, Nairobi, Kenya Office
-                                  No. W.3.2B on 3rd Floor
+                                  <?php if (!empty($address)) : ?>
+                                      <?php echo esc_html($address); ?>
+                                  <?php endif; ?>
                               </p>
+
+
                           </div>
                       </div>
                   </div>
@@ -156,46 +195,81 @@
                      <div class="footer_bottom_grid_left">
                          <h4>Get the App</h4>
                          <ul class="app_download">
-                             <li><a href="https://apps.apple.com/us/app/twiva/id6444508375" title="Download the Twiva IOS app today" aria-label="Download the Twiva IOS app today" target="_blank"><img src="<?php echo get_template_directory_uri(); ?>/images/appstore.svg" alt="Download the Twiva IOS app today"></a></li>
-                             <li><a href="https://play.google.com/store/apps/details?id=com.twiva.ke" title="Download the Twiva Android app today" aria-label="Download the Twiva Android app today" target="_blank"><img src="<?php echo get_template_directory_uri(); ?>/images/playstore.svg" alt="Download the Twiva Android app today"></a></li>
+                             <?php if (!empty($appstore)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($appstore); ?>" title="Download the Twiva IOS app today" aria-label="Download the Twiva IOS app today" target="_blank">
+                                         <img src="<?php echo get_template_directory_uri(); ?>/images/appstore.svg" alt="Download the Twiva IOS app today">
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($playstore )) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($playstore); ?>" title="Download the Twiva Android app today" aria-label="Download the Twiva Android app today" target="_blank">
+                                         <img src="<?php echo get_template_directory_uri(); ?>/images/playstore.svg" alt="Download the Twiva Android app today">
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
                          </ul>
                          <h4>Follow Us</h4>
                          <ul class="social_icons">
-                             <li>
-                                 <a href="https://www.tiktok.com/@twiva_influence" target="_blank" title="Follow Twiva on TikTok" aria-label="Follow Twiva on TikTok">
-                                     <svg class="social_icons_svg"><use xlink:href="#tiktok" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://www.facebook.com/Twiva/" target="_blank" title="Follow Twiva on Facebook" aria-label="Follow Twiva on Facebook">
-                                     <svg class="social_icons_svg"><use xlink:href="#facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://x.com/Twiva_influence" target="_blank" title="Follow Twiva on X" aria-label="Follow Twiva on X">
-                                     <svg class="social_icons_svg"><use xlink:href="#twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://www.instagram.com/twiva_influence" target="_blank" title="Follow Twiva on Instagram" aria-label="Follow Twiva on Instagram">
-                                     <svg class="social_icons_svg"><use xlink:href="#instagram" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://www.linkedin.com/company/twiva/" target="_blank" title="Follow Twiva on Linkedin" aria-label="Follow Twiva on Linkedin">
-                                     <svg class="social_icons_svg"><use xlink:href="#linkedin" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://pinterest.com/Twiva_Influence/" target="_blank" title="Follow Twiva on Pinterest" aria-label="Follow Twiva on Pinterest">
-                                     <svg class="social_icons_svg"><use xlink:href="#pinterest" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
-                             <li>
-                                 <a href="https://www.youtube.com/channel/UC2B-2juL3EjZVaOzreJ9Iow" target="_blank" title="Follow Twiva on Youtube" aria-label="Follow Twiva on Youtube">
-                                     <svg class="social_icons_svg"><use xlink:href="#youtube" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
-                                 </a>
-                             </li>
+                             <?php if (!empty($tiktok)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($tiktok); ?>" title="Follow Twiva on TikTok" aria-label="Follow Twiva on TikTok" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#tiktok" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($facebook)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($facebook); ?>" title="Follow Twiva on Facebook" aria-label="Follow Twiva on Facebook" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#facebook" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+
+                             <?php if (!empty($twitter)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($twitter); ?>" title="Follow Twiva on X" aria-label="Follow Twiva on X" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#twitter" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($instagram)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($instagram); ?>" title="Follow Twiva on Instagram" aria-label="Follow Twiva on Instagram" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#instagram" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($linkedin)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($linkedin); ?>" title="Follow Twiva on Linkedin" aria-label="Follow Twiva on Linkedin" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#linkedin" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($pinterest)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($pinterest); ?>" title="Follow Twiva on Pinterest" aria-label="Follow Twiva on Pinterest" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#pinterest" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
+
+                             <?php if (!empty($youtube)) : ?>
+                                 <li>
+                                     <a href="<?php echo esc_attr($youtube); ?>" title="Follow Twiva on Youtube" aria-label="Follow Twiva on Youtube" target="_blank">
+                                         <svg class="social_icons_svg"><use xlink:href="#youtube" xmlns:xlink="http://www.w3.org/1999/xlink"></use></svg>
+                                     </a>
+                                 </li>
+                             <?php endif; ?>
                          </ul>
                      </div>
                      <div class="footer_bottom_grid_right">

@@ -44,78 +44,211 @@ get_header();
             <?php endwhile; ?>
         <?php endif; ?>
     </div>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'creative-toolbox',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+
+if ( $why_loop->have_posts() ): ?>
         <section class="section parallax_creative_box">
             <div class="wrap">
-                <h2 class="section_subtitle">The Creative Toolbox</h2>
-                <h3 class="section_title">Everything you need to build, monetise, and grow your audience.</h3>
+            <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                <h2 class="section_subtitle"><?php the_title(); ?></h2>
+                <h3 class="section_title"><?php echo strip_tags(get_the_content()); ?></h3>
+            <?php endwhile; ?>
             </div>
         </section>
+<?php
+endif;
+wp_reset_postdata();
+?>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'twiva-commerce',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
         <div class="custom-screen-v parallax_twiva_commerce">
            <div class="wrap">
                 <div class="parallax_grid">
+              <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
                     <div class="parallax_grid_image">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-commerce.png" alt="">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                     </div>
                     <div class="parallax_grid_content">
-                        <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-commerce.svg" alt=""></div>
-                        <h4 class="parallax_grid_content_title">Open Your Social Storefront</h4>
-                        <p class="parallax_grid_content_excerpt">Sell products directly to your audience with your own customisable digital store, affiliate programs, and stoppable content.</p>
-<!--                        <a href="" class="inline_link">Discover Twiva Commerce</a>-->
+                        <?php if ( get_field('homepage_highlights_logo') ) : ?>
+                            <div class="parallax_grid_content_logo"> <img src="<?php the_field('homepage_highlights_logo'); ?>" alt="<?php the_title(); ?>"></div>
+                        <?php endif; ?>
+
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <?php the_content(); ?>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
                     </div>
+            <?php endwhile; ?>
                 </div>
             </div>
         </div>
+
+<?php endif; wp_reset_postdata(); ?>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'twiva-influence',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
+
         <div class="custom-screen-v parallax_twiva_influence">
             <div class="wrap">
                 <div class="parallax_grid">
+                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
                     <div class="parallax_grid_image">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-influence.png" alt="">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                     </div>
                     <div class="parallax_grid_content">
-                        <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-influence-logo.svg" alt=""></div>
-                        <h4 class="parallax_grid_content_title">Find Brand Deals That Fit Your Voice.</h4>
-                        <p class="parallax_grid_content_excerpt">Our smart-matching technology ensures you collaborate on projects you truly love, building your portfolio and your income.</p>
-<!--                        <a href="" class="inline_link">Discover Twiva Influence</a>-->
+                        <?php if ( get_field('homepage_highlights_logo') ) : ?>
+                            <div class="parallax_grid_content_logo"> <img src="<?php the_field('homepage_highlights_logo'); ?>" alt="<?php the_title(); ?>"></div>
+                        <?php endif; ?>
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <?php the_content(); ?>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
                     </div>
+                <?php endwhile; ?>
                 </div>
             </div>
         </div>
+<?php endif; wp_reset_postdata(); ?>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'twiva-pay',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
         <div class="custom-screen-v parallax_twiva_pay">
             <div class="wrap">
                 <div class="parallax_grid">
+                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
                     <div class="parallax_grid_image">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-pay.png" alt="">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                     </div>
                     <div class="parallax_grid_content">
-                        <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-pay-logo.svg" alt=""></div>
-                        <h4 class="parallax_grid_content_title">Get Paid Faster, Keep More.</h4>
-                        <p class="parallax_grid_content_excerpt">Enjoy instant, secure payouts, track your earnings, and unlock exclusive financial products like tax optimization and credit—all designed for the creator economy.</p>
-<!--                        <a href="" class="inline_link">Discover Twiva Pay</a>-->
+                        <?php if ( get_field('homepage_highlights_logo') ) : ?>
+                            <div class="parallax_grid_content_logo"> <img src="<?php the_field('homepage_highlights_logo'); ?>" alt="<?php the_title(); ?>"></div>
+                        <?php endif; ?>
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <?php the_content(); ?>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
                     </div>
+                <?php endwhile; ?>
                 </div>
             </div>
         </div>
+<?php endif; wp_reset_postdata(); ?>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'twiva-academy',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
         <div class="custom-screen-v parallax_twiva_academy">
             <div class="wrap">
                 <div class="parallax_grid">
+                <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
                     <div class="parallax_grid_image">
-                        <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-academy.png" alt="">
+                        <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                     </div>
                     <div class="parallax_grid_content">
-                        <div class="parallax_grid_content_logo"> <img src="<?php echo get_template_directory_uri(); ?>/images/twiva-academy-logo.svg" alt=""></div>
-                        <h4 class="parallax_grid_content_title">Go Pro, Not Slow.</h4>
-                        <p class="parallax_grid_content_excerpt">Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.</p>
-<!--                        <a href="" class="inline_link">Discover Twiva Academy</a>-->
+                        <?php if ( get_field('homepage_highlights_logo') ) : ?>
+                            <div class="parallax_grid_content_logo"> <img src="<?php the_field('homepage_highlights_logo'); ?>" alt="<?php the_title(); ?>"></div>
+                        <?php endif; ?>
+                        <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                        <?php the_content(); ?>
+                        <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                            <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                        <?php endif; ?>
                     </div>
+                <?php endwhile; ?>
                 </div>
             </div>
         </div>
+<?php endif; wp_reset_postdata(); ?>
+
+<?php
+$why_args = array(
+    'post_type' => 'homepage_highlights',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'homepage_category',
+            'field'    => 'slug',
+            'terms'    => 'creators-economy',
+        )
+    )
+);
+
+$why_loop = new WP_Query( $why_args );
+if ( $why_loop->have_posts() ): ?>
         <section class="section parallax_creative_box">
             <div class="wrap">
-                <h2 class="section_subtitle">Powering Every Side of the Creator Economy</h2>
-                <h3 class="section_title">Whether you're creating content, building a brand, or managing campaigns, we're here to fuel your success.</h3>
-            </div>
+            <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                <h2 class="section_subtitle"><?php the_title(); ?></h2>
+                <h3 class="section_title"><?php echo strip_tags(get_the_content()); ?></h3>
+            <?php endwhile; ?>
+        </div>
         </section>
+<?php endif; wp_reset_postdata(); ?>
+
+
         <div class="home_page_segments">
             <div class="wrap">
                 <ul class="segments_nav">
@@ -123,65 +256,157 @@ get_header();
                     <li><a href="#for-brands">For Brands & Agencies</a></li>
                 </ul>
             </div>
+
+
             <div id="for-creators" class="home_page_creators">
                 <div class="wrap">
+                    <?php
+                    $why_args = array(
+                        'post_type' => 'homepage_highlights',
+                        'tax_query' => array(
+                            array(
+                                'taxonomy' => 'homepage_category',
+                                'field'    => 'slug',
+                                'terms'    => 'for-creators',
+                            )
+                        )
+                    );
+
+                    $why_loop = new WP_Query( $why_args );
+                    if ( $why_loop->have_posts() ): ?>
                     <div class="parallax_grid">
+                    <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
                         <div class="parallax_grid_image">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/for-creators.png" alt="">
+                            <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
                         </div>
                         <div class="parallax_grid_content">
-                            <h4 class="parallax_grid_content_title">Create Brilliantly, Earn Wisely</h4>
-                            <p class="parallax_grid_content_excerpt">
-                                Master your craft with courses designed by top creators and industry experts. Learn content strategy, branding, monetization, and more to build a sustainable career.
-                            </p>
-                            <a href="<?php echo home_url('/for-creators'); ?>" class="inline_link">Learn More</a>
+                            <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                            <?php the_content(); ?>
+                            <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                                <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                            <?php endif; ?>
                         </div>
+                    <?php endwhile; ?>
                     </div>
-                    <div class="callout_section">
-                        <h3 class="section_title">Ready to Make Your Creativity Work for You?</h3>
-                        <p class="section_excerpt">Join thousands of creators already growing with Twiva.</p>
-                        <div class="callout_section_cta">
-                            <a href="<?php echo home_url('/for-creators'); ?>" class="primary_cta"><span>Join As A Creator</span></a>
-                        </div>
-                    </div>
+                    <?php endif; wp_reset_postdata(); ?>
+
+                    <?php
+                    $why_args = array(
+                        'post_type'      => 'callout_banners',
+                        'posts_per_page' => 1, // optional
+                        'tax_query'      => array(
+                            array(
+                                'taxonomy' => 'callout_category',
+                                'field'    => 'slug',
+                                'terms'    => 'for-creators-homepage',
+                            ),
+                        ),
+                    );
+
+                    $why_loop = new WP_Query($why_args);
+
+                    if ($why_loop->have_posts()) :
+                        while ($why_loop->have_posts()) : $why_loop->the_post(); ?>
+
+                            <div class="callout_section">
+                                <h3 class="section_title"><?php the_title(); ?></h3>
+                                <p class="section_excerpt">
+                                    <?php echo wp_strip_all_tags(get_the_content()); ?>
+                                </p>
+                                <div class="callout_section_cta">
+                                    <?php if ( get_field('callout_external_link') ) : ?>
+                                        <a href="<?php the_field('callout_external_link'); ?>" class="primary_cta">
+                                            <span><?php the_field('homepage_highlights_button_text'); ?></span>
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+
+                        <?php endwhile;
+                    endif;
+
+                    wp_reset_postdata();
+                    ?>
                 </div>
             </div>
+
             <div id="for-brands" class="home_page_brands">
                 <div class="wrap">
+                    <?php
+                    $why_args = array(
+                        'post_type' => 'homepage_highlights',
+                        'tax_query' => array(
+                            array(
+                                'taxonomy' => 'homepage_category',
+                                'field'    => 'slug',
+                                'terms'    => 'for-brands',
+                            )
+                        )
+                    );
+
+                    $why_loop = new WP_Query( $why_args );
+                    if ( $why_loop->have_posts() ): ?>
                     <div class="parallax_grid">
-                        <div class="parallax_grid_image">
-                            <img src="<?php echo get_template_directory_uri(); ?>/images/for-brands.png" alt="">
-                        </div>
-                        <div class="parallax_grid_content">
-                            <h4 class="parallax_grid_content_title">Skip the chaos. Control the outcome.</h4>
-                            <p class="parallax_grid_content_excerpt">
-                                Our platform manages the entire process, from finding the perfect creator match to delivering clear performance data.
-                            </p>
-                            <a href="<?php echo home_url('/for-brands-agencies'); ?>" class="inline_link">Learn More</a>
-                        </div>
+                        <?php while ( $why_loop->have_posts() ) : $why_loop->the_post(); ?>
+                            <div class="parallax_grid_image">
+                                <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>">
+                            </div>
+                            <div class="parallax_grid_content">
+                                <h4 class="parallax_grid_content_title"><?php the_title(); ?></h4>
+                                <?php the_content(); ?>
+                                <?php if ( get_field('homepage_highlights_button_link') ) : ?>
+                                    <a href="<?php the_field('homepage_highlights_button_link'); ?>" class="inline_link"><?php the_field('homepage_highlights_button_text'); ?></a>
+                                <?php endif; ?>
+                            </div>
+                        <?php endwhile; ?>
                     </div>
-                    <div class="callout_section">
-                        <h3 class="section_title">Move Beyond Vanity Metrics To Achieve Real ROI.</h3>
-                        <p class="section_excerpt">Get cutting-edge influencer marketing and social commerce solutions for your brand.</p>
-                        <div class="callout_section_cta">
-                            <a href="https://twiva.com/login" class="primary_cta"><span>Sign Up</span></a>
-                            <a href="javascript:void(0)" class="primary_cta" data-toggle="modal" data-target="#bookDemoModal"><span>Book A Demo</span></a>
-                        </div>
-                    </div>
+                    <?php endif; wp_reset_postdata(); ?>
+
+                    <?php
+                    $why_args = array(
+                        'post_type'      => 'callout_banners',
+                        'posts_per_page' => 1, // optional
+                        'tax_query'      => array(
+                            array(
+                                'taxonomy' => 'callout_category',
+                                'field'    => 'slug',
+                                'terms'    => 'for-brands-homepage',
+                            ),
+                        ),
+                    );
+
+                    $why_loop = new WP_Query($why_args);
+
+                    if ($why_loop->have_posts()) :
+                        while ($why_loop->have_posts()) : $why_loop->the_post(); ?>
+
+                            <div class="callout_section">
+                                <h3 class="section_title"><?php the_title(); ?></h3>
+                                <p class="section_excerpt">
+                                    <?php echo wp_strip_all_tags(get_the_content()); ?>
+                                </p>
+                                <div class="callout_section_cta">
+                                    <?php if ( get_field('callout_external_link') ) : ?>
+                                        <a href="<?php the_field('callout_external_link'); ?>" class="primary_cta">
+                                            <span><?php the_field('homepage_highlights_button_text'); ?></span>
+                                        </a>
+                                    <?php endif; ?>
+                                    <?php if ( get_field('has_book_a_demo') ) : ?>
+                                        <a href="javascript:void(0)" class="primary_cta" data-toggle="modal" data-target="#bookDemoModal"><span>Book A Demo</span></a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+
+                        <?php endwhile;
+                    endif;
+
+                    wp_reset_postdata();
+                    ?>
                 </div>
             </div>
         </div>
         <div class="callout_section_tetris"></div>
     </div>
 
-
-
-<!--    <main id="main-content">-->
-<!--        --><?php
-//    while ( have_posts() ) : the_post();
-//        the_content();
-//    endwhile;
-//    ?>
-<!--    </main>-->
 <?php
 get_footer();
